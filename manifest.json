@@ -1,19 +1,25 @@
 {
+  "id": "./index.html",
   "name": "MyCycle & Sholat",
   "short_name": "MyCycle",
-  "description": "Kalender Haid, Pengingat Sholat 30 Menit & Puasa Qadha Pribadi",
+  "description": "Kalender Haid, Pengingat Sholat & Puasa Qadha Pribadi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#090d16",
   "theme_color": "#090d16",
- "icons": [
-     {
-       "src": "./98374.jpg",
-       "sizes": "512x512",
-       "type": "image/jpeg",
-       "purpose": "any maskable"
-     }
-   ]
+  "icons": [
+    {
+      "src": "https://dummyimage.com/192x192/090d16/f43f5e.png&text=MC",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://dummyimage.com/512x512/090d16/f43f5e.png&text=MC",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
