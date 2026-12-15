@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090d16" />
-  <title>MyCycle &amp; Sholat</title>
-  <meta name="theme-color" content="#090d16" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
+  <title>MyCycle &amp; Sholat</title>
   <style>
     :root {
       --bg-body: #05080f;
@@ -42,9 +41,9 @@
       --cyan-soft: rgba(6, 182, 212, 0.16);
       --cyan-border: rgba(6, 182, 212, 0.48);
 
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
     }
 
     * {
@@ -58,7 +57,7 @@
       background-color: var(--bg-body);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.5;
       display: flex;
       justify-content: center;
@@ -75,28 +74,18 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 82px;
+      padding-bottom: 78px;
     }
 
-    /* Animasi Kedip-Kedip Lucu (Pulse) */
+    /* Animasi Kedip-Kedip Lucu */
     @keyframes cutePulse {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.45);
-        opacity: 0.45;
-      }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.42; }
     }
 
     @keyframes todayGlow {
-      0%, 100% {
-        box-shadow: 0 0 0 2px #ffffff, 0 0 10px rgba(255, 255, 255, 0.35);
-      }
-      50% {
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 2px rgba(255, 255, 255, 0.1);
-      }
+      0%, 100% { box-shadow: 0 0 0 2px #ffffff, 0 0 10px rgba(255, 255, 255, 0.35); }
+      50% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 2px rgba(255, 255, 255, 0.1); }
     }
 
     .pulse-dot {
@@ -108,35 +97,20 @@
       animation: cutePulse 1.35s infinite ease-in-out;
     }
 
-    .pulse-emerald {
-      background-color: #34d399;
-      box-shadow: 0 0 8px #10b981;
-    }
-
-    .pulse-rose {
-      background-color: #fb7185;
-      box-shadow: 0 0 8px #e11d48;
-    }
-
-    .pulse-amber {
-      background-color: #fbbf24;
-      box-shadow: 0 0 8px #f59e0b;
-    }
-
-    .pulse-violet {
-      background-color: #a78bfa;
-      box-shadow: 0 0 8px #8b5cf6;
-    }
+    .pulse-emerald { background-color: #34d399; box-shadow: 0 0 8px #10b981; }
+    .pulse-rose { background-color: #fb7185; box-shadow: 0 0 8px #e11d48; }
+    .pulse-amber { background-color: #fbbf24; box-shadow: 0 0 8px #f59e0b; }
+    .pulse-violet { background-color: #a78bfa; box-shadow: 0 0 8px #8b5cf6; }
 
     /* Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 13, 22, 0.94);
+      background: rgba(9, 13, 22, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -150,14 +124,11 @@
       min-width: 0;
     }
 
-    .avatar-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--rose), var(--violet));
-      color: #fff;
-      font-weight: 800;
-      font-size: 14px;
       border: 1px solid var(--border-light);
       display: flex;
       align-items: center;
@@ -167,7 +138,7 @@
       cursor: pointer;
     }
 
-    .avatar-btn img {
+    .logo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -178,7 +149,7 @@
     }
 
     .app-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -197,12 +168,12 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
     .clock-pill {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
@@ -211,58 +182,29 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
+      gap: 5px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .badge-suci {
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-      border: 1px solid var(--emerald-border);
-    }
-
-    .badge-haid {
-      background: var(--rose-soft);
-      color: #fda4af;
-      border: 1px solid var(--rose-border);
-    }
-
-    .badge-violet {
-      background: var(--violet-soft);
-      color: #c4b5fd;
-      border: 1px solid var(--violet-border);
-    }
-
-    .badge-amber {
-      background: var(--amber-soft);
-      color: #fcd34d;
-      border: 1px solid var(--amber-border);
-    }
-
-    .badge-cyan {
-      background: var(--cyan-soft);
-      color: #67e8f9;
-      border: 1px solid var(--cyan-border);
-    }
-
-    .badge-neutral {
-      background: var(--bg-card-alt);
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-    }
+    .badge-suci { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid var(--emerald-border); }
+    .badge-haid { background: var(--rose-soft); color: #fda4af; border: 1px solid var(--rose-border); }
+    .badge-violet { background: var(--violet-soft); color: #c4b5fd; border: 1px solid var(--violet-border); }
+    .badge-amber { background: var(--amber-soft); color: #fcd34d; border: 1px solid var(--amber-border); }
+    .badge-cyan { background: var(--cyan-soft); color: #67e8f9; border: 1px solid var(--cyan-border); }
+    .badge-neutral { background: var(--bg-card-alt); color: var(--text-sub); border: 1px solid var(--border); }
 
     /* Banner Pengingat Sholat 30 Menit */
     .urgent-banner {
-      margin: 12px 16px 0;
-      padding: 14px;
+      margin: 12px 14px 0;
+      padding: 13px;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.94), rgba(109, 40, 217, 0.94));
       border: 1px solid rgba(251, 113, 133, 0.55);
-      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.25);
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.25);
     }
 
     .urgent-top {
@@ -270,7 +212,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .urgent-tag {
@@ -280,9 +222,8 @@
       font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       background: rgba(0, 0, 0, 0.32);
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
@@ -293,30 +234,21 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .urgent-title {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
+    .urgent-title { font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+    .urgent-desc { font-size: 11.5px; color: #ffe4e6; margin-bottom: 9px; }
 
-    .urgent-desc {
-      font-size: 12px;
-      color: #ffe4e6;
-      margin-bottom: 10px;
-    }
-
-    /* Main Content & Tabs */
+    /* Main Content */
     .main-content {
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .tab-panel {
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .tab-panel.active {
@@ -328,10 +260,10 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card-header {
@@ -342,7 +274,7 @@
     }
 
     .card-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--text-main);
       display: flex;
@@ -351,50 +283,36 @@
     }
 
     .card-subtitle {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
     }
 
     .info-box {
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
     }
 
     .alert-box {
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
-      font-size: 12px;
+      font-size: 11.5px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .alert-amber {
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      color: #fde68a;
-    }
+    .alert-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #fde68a; }
+    .alert-rose { background: var(--rose-soft); border: 1px solid var(--rose-border); color: #fecdd3; }
+    .alert-emerald { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: #a7f3d0; }
 
-    .alert-rose {
-      background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
-      color: #fecdd3;
-    }
-
-    .alert-emerald {
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: #a7f3d0;
-    }
-
-    /* Tombol Seragam & Presisi */
+    /* Tombol Seragam */
     .btn {
-      height: 40px;
-      padding: 0 14px;
+      height: 38px;
+      padding: 0 12px;
       border-radius: var(--radius-md);
       font-size: 12px;
       font-weight: 700;
@@ -404,77 +322,23 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      transition: transform 0.1s ease;
       font-family: inherit;
-      text-decoration: none;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { height: 32px; padding: 0 10px; border-radius: var(--radius-sm); font-size: 11px; }
+    .btn-full { width: 100%; }
 
-    .btn-sm {
-      height: 34px;
-      padding: 0 11px;
-      border-radius: var(--radius-sm);
-      font-size: 11px;
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-rose {
-      background: var(--rose);
-      color: #fff;
-    }
-
-    .btn-rose-soft {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: #fda4af;
-    }
-
-    .btn-emerald {
-      background: var(--emerald);
-      color: #042f2e;
-      font-weight: 800;
-    }
-
-    .btn-emerald-soft {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: #6ee7b7;
-    }
-
-    .btn-violet {
-      background: var(--violet);
-      color: #fff;
-    }
-
-    .btn-amber {
-      background: var(--amber);
-      color: #1c1917;
-      font-weight: 800;
-    }
-
-    .btn-amber-soft {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: #fcd34d;
-    }
-
-    .btn-neutral {
-      background: var(--bg-card-alt);
-      border-color: var(--border-light);
-      color: var(--text-main);
-    }
-
-    .btn-white {
-      background: #ffffff;
-      color: #090d16;
-      font-weight: 800;
-    }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose-soft { background: var(--rose-soft); border-color: var(--rose-border); color: #fda4af; }
+    .btn-emerald { background: var(--emerald); color: #042f2e; font-weight: 800; }
+    .btn-emerald-soft { background: var(--emerald-soft); border-color: var(--emerald-border); color: #6ee7b7; }
+    .btn-violet { background: var(--violet); color: #fff; }
+    .btn-amber { background: var(--amber); color: #1c1917; font-weight: 800; }
+    .btn-amber-soft { background: var(--amber-soft); border-color: var(--amber-border); color: #fcd34d; }
+    .btn-neutral { background: var(--bg-card-alt); border-color: var(--border-light); color: var(--text-main); }
+    .btn-white { background: #ffffff; color: #090d16; font-weight: 800; }
 
     .btn-grid-2 {
       display: grid;
@@ -493,23 +357,14 @@
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px 8px;
+      padding: 9px 6px;
       text-align: center;
     }
 
-    .metric-label {
-      font-size: 10px;
-      color: var(--text-sub);
-      font-weight: 600;
-    }
+    .metric-label { font-size: 10px; color: var(--text-sub); font-weight: 600; }
+    .metric-val { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
 
-    .metric-val {
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    /* Calendar Controls & Grid */
+    /* Calendar */
     .cal-nav {
       display: flex;
       align-items: center;
@@ -518,8 +373,8 @@
     }
 
     .cal-arrow {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: var(--radius-sm);
       background: var(--bg-card-alt);
       border: 1px solid var(--border-light);
@@ -532,13 +387,13 @@
 
     .cal-picker-trigger {
       flex: 1;
-      height: 36px;
-      padding: 0 12px;
+      height: 34px;
+      padding: 0 10px;
       border-radius: var(--radius-sm);
       background: var(--bg-card-alt);
       border: 1px solid var(--border-light);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -551,7 +406,7 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -559,12 +414,12 @@
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
     .cal-cell {
-      height: 44px;
-      border-radius: 11px;
+      height: 42px;
+      border-radius: 10px;
       background: var(--bg-card-alt);
       border: 1px solid transparent;
       color: var(--text-main);
@@ -579,130 +434,51 @@
       font-family: inherit;
     }
 
-    .cal-cell.empty {
-      background: transparent;
-      cursor: default;
-    }
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.today { animation: todayGlow 1.8s infinite ease-in-out; }
 
-    .cal-cell.today {
-      animation: todayGlow 1.8s infinite ease-in-out;
-    }
+    .cal-cell.haid-logged { background: var(--rose); color: #ffffff; }
+    .cal-cell.haid-pred { background: var(--rose-soft); border: 1px dashed var(--rose-border); color: #fda4af; }
+    .cal-cell.folikuler { background: var(--emerald-soft); border-color: var(--emerald-border); color: #a7f3d0; }
+    .cal-cell.ovulasi { background: var(--violet-soft); border-color: var(--violet-border); color: #ddd6fe; }
+    .cal-cell.pms { background: var(--amber-soft); border-color: var(--amber-border); color: #fde68a; }
 
-    /* Warna Fase Siklus */
-    .cal-cell.haid-logged {
-      background: var(--rose);
-      color: #ffffff;
-    }
-
-    .cal-cell.haid-pred {
-      background: var(--rose-soft);
-      border: 1px dashed var(--rose-border);
-      color: #fda4af;
-    }
-
-    .cal-cell.folikuler {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: #a7f3d0;
-    }
-
-    .cal-cell.ovulasi {
-      background: var(--violet-soft);
-      border-color: var(--violet-border);
-      color: #ddd6fe;
-    }
-
-    .cal-cell.pms {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: #fde68a;
-    }
-
-    /* Warna Kalender Puasa */
-    .cal-cell.fast-done {
-      background: var(--emerald);
-      color: #042f2e;
-      font-weight: 800;
-    }
-
-    .cal-cell.fast-plan {
-      background: var(--amber);
-      color: #1c1917;
-      font-weight: 800;
-    }
-
-    .cal-cell.fast-ramadhan {
-      background: var(--violet-soft);
-      border-color: var(--violet-border);
-      color: #ddd6fe;
-    }
-
-    .cal-cell.fast-sunnah {
-      background: var(--cyan-soft);
-      border-color: var(--cyan-border);
-      color: #67e8f9;
-    }
-
-    .cal-cell.fast-haram {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(239, 68, 68, 0.6);
-      color: #fca5a5;
-    }
+    .cal-cell.fast-done { background: var(--emerald); color: #042f2e; font-weight: 800; }
+    .cal-cell.fast-plan { background: var(--amber); color: #1c1917; font-weight: 800; }
+    .cal-cell.fast-ramadhan { background: var(--violet-soft); border-color: var(--violet-border); color: #ddd6fe; }
+    .cal-cell.fast-sunnah { background: var(--cyan-soft); border-color: var(--cyan-border); color: #67e8f9; }
+    .cal-cell.fast-haram { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
 
     .cell-subtag {
       font-size: 8px;
       line-height: 1;
       margin-top: 2px;
       font-weight: 800;
-      opacity: 0.92;
     }
 
     .legend-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      padding-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-sub);
     }
 
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* Inputs & Forms */
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .form-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-    }
+    /* Forms */
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-label { font-size: 11px; font-weight: 700; color: var(--text-sub); }
 
     .form-input, .form-select {
       width: 100%;
-      height: 38px;
-      padding: 0 10px;
+      height: 36px;
+      padding: 0 9px;
       border-radius: var(--radius-sm);
       background: var(--bg-card-alt);
       border: 1px solid var(--border-light);
@@ -717,16 +493,12 @@
       border-color: var(--rose);
     }
 
-    /* Baris Sholat Seragam & Presisi */
-    .prayer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    /* Baris Sholat Seragam */
+    .prayer-list { display: flex; flex-direction: column; gap: 8px; }
 
     .prayer-row {
-      height: 64px;
-      padding: 0 14px;
+      height: 60px;
+      padding: 0 12px;
       border-radius: var(--radius-md);
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -736,107 +508,77 @@
       gap: 10px;
     }
 
-    .prayer-row.urgent {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-    }
+    .prayer-row.urgent { background: var(--rose-soft); border-color: var(--rose-border); }
+    .prayer-row.done { background: var(--emerald-soft); border-color: var(--emerald-border); }
 
-    .prayer-row.done {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-    }
-
-    .prayer-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .prayer-name-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .prayer-name {
-      font-size: 14px;
-      font-weight: 800;
-      width: 68px;
-    }
-
-    .prayer-time {
-      font-size: 14px;
-      font-weight: 800;
-      color: #c4b5fd;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .prayer-status-txt {
-      font-size: 11px;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .prayer-action-btn {
-      width: 96px;
-      height: 36px;
-      flex-shrink: 0;
-    }
+    .prayer-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .prayer-name-line { display: flex; align-items: center; gap: 8px; }
+    .prayer-name { font-size: 13.5px; font-weight: 800; width: 64px; }
+    .prayer-time { font-size: 13.5px; font-weight: 800; color: #c4b5fd; font-variant-numeric: tabular-nums; }
+    .prayer-status-txt { font-size: 11px; color: var(--text-sub); display: flex; align-items: center; gap: 5px; }
+    .prayer-action-btn { width: 92px; height: 34px; flex-shrink: 0; }
 
     /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg-card-alt);
-      overflow: hidden;
-    }
+    .progress-track { width: 100%; height: 7px; border-radius: 999px; background: var(--bg-card-alt); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--emerald); transition: width 0.25s ease; }
 
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--emerald);
-      transition: width 0.25s ease;
-    }
-
-    /* Arabic Typography */
+    /* Arabic Box */
     .arabic-box {
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
     .arabic-text {
-      font-size: 20px;
-      line-height: 1.9;
+      font-size: 19px;
+      line-height: 1.95;
       text-align: right;
       direction: rtl;
       color: #ffffff;
       font-weight: 700;
     }
 
-    .latin-text {
-      font-size: 12px;
-      font-style: italic;
-      color: #fcd34d;
-      font-weight: 600;
+    .latin-text { font-size: 11.5px; font-style: italic; color: #fcd34d; font-weight: 600; }
+    .meaning-text { font-size: 11.5px; color: var(--text-sub); }
+
+    /* Tasbih Digital Cards */
+    .tasbih-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
     }
 
-    .meaning-text {
-      font-size: 12px;
-      color: var(--text-sub);
+    .tasbih-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
     }
+
+    .tasbih-card.completed {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .tasbih-arabic { font-size: 15px; font-weight: 800; color: #fff; }
+    .tasbih-label { font-size: 10.5px; font-weight: 700; color: var(--text-sub); }
+    .tasbih-count { font-size: 14px; font-weight: 800; color: #fcd34d; font-variant-numeric: tabular-nums; }
+    .tasbih-card.completed .tasbih-count { color: #6ee7b7; }
 
     /* Mandi Checklist */
     .step-item {
-      padding: 12px;
+      padding: 11px;
       border-radius: var(--radius-md);
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -846,20 +588,17 @@
       cursor: pointer;
     }
 
-    .step-item.checked {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-    }
+    .step-item.checked { background: var(--emerald-soft); border-color: var(--emerald-border); }
 
     .step-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
       border: 2px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       flex-shrink: 0;
       margin-top: 1px;
@@ -871,9 +610,9 @@
       color: #042f2e;
     }
 
-    /* History Archive List */
+    /* History Item */
     .history-item {
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: var(--radius-md);
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
@@ -883,29 +622,29 @@
       gap: 8px;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (6 Tab Rapi) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       width: 100%;
       max-width: 480px;
-      background: rgba(9, 13, 22, 0.96);
+      background: rgba(9, 13, 22, 0.97);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 7px 6px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
       z-index: 40;
     }
 
     .nav-btn {
       height: 46px;
-      border-radius: 12px;
+      border-radius: 10px;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-sub);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
@@ -915,6 +654,9 @@
       cursor: pointer;
       position: relative;
       font-family: inherit;
+      padding: 0 2px;
+      text-align: center;
+      line-height: 1.15;
     }
 
     .nav-btn.active {
@@ -926,10 +668,10 @@
 
     .nav-dot {
       position: absolute;
-      top: 6px;
-      right: 11px;
-      width: 7px;
-      height: 7px;
+      top: 5px;
+      right: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--rose);
       animation: cutePulse 1.3s infinite ease-in-out;
@@ -947,9 +689,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
@@ -957,40 +697,21 @@
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       max-height: 88vh;
       overflow-y: auto;
     }
 
-    .year-stepper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .year-stepper input {
-      text-align: center;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .month-grid-3x4 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .chip-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
+    .year-stepper { display: flex; align-items: center; gap: 8px; }
+    .year-stepper input { text-align: center; font-size: 15px; font-weight: 800; }
+    .month-grid-3x4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .chip-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
     .chip-btn {
-      height: 34px;
+      height: 32px;
       border-radius: var(--radius-sm);
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
@@ -1001,29 +722,38 @@
       font-family: inherit;
     }
 
-    .chip-btn.selected {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: #fda4af;
+    .chip-btn.selected { background: var(--rose-soft); border-color: var(--rose-border); color: #fda4af; }
+    .chip-btn.selected-violet { background: var(--violet-soft); border-color: var(--violet-border); color: #ddd6fe; }
+
+    /* Avatar & Logo Preview in Profil */
+    .preview-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 16px;
     }
 
-    .chip-btn.selected-violet {
-      background: var(--violet-soft);
-      border-color: var(--violet-border);
-      color: #ddd6fe;
-    }
+    .preview-circle img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Toast */
     .toast {
       position: fixed;
-      top: 68px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%);
       background: #1e293b;
       border: 1px solid var(--border-light);
       color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 12px;
+      padding: 9px 15px;
+      border-radius: 11px;
       font-size: 12px;
       font-weight: 700;
       z-index: 80;
@@ -1033,13 +763,8 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
 
-    .toast.show {
-      display: block;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -1047,20 +772,22 @@
     <!-- HEADER -->
     <header class="app-header">
       <div class="header-left">
-        <button type="button" class="avatar-btn" id="btnHeaderAvatar" title="Profil">
-          <span id="headerInitials">VC</span>
-          <img id="headerAvatarImg" class="hidden" alt="Foto" />
-        </button>
+        <div class="logo-box" id="headerLogoBox" title="Profil &amp; Logo">
+          <svg id="headerDefaultLogoSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <img id="headerCustomLogoImg" class="hidden" alt="Logo" />
+        </div>
         <div class="header-titles">
           <h1 class="app-title" id="headerAppTitle">MyCycle &amp; Sholat</h1>
           <p class="app-subtitle" id="headerSubtitle">Vica (17 th) • Semarang</p>
         </div>
       </div>
       <div class="header-right">
-        <span class="clock-pill" id="headerClock">17:38:00 WIB</span>
+        <span class="clock-pill" id="headerClock">19:18:00 WIB</span>
         <span class="badge badge-suci" id="headerStatusBadge">
           <span class="pulse-dot pulse-emerald"></span>
-          <span id="headerStatusText">Suci</span>
+          <span>Suci</span>
         </span>
       </div>
     </header>
@@ -1075,7 +802,7 @@
         <span class="urgent-timer" id="bannerRepeatTimer">Ulang dalam 30:00</span>
       </div>
       <div class="urgent-title" id="bannerPrayerTitle">Waktunya Sholat Dzuhur (11:45)</div>
-      <div class="urgent-desc" id="bannerPrayerDesc">Jangan lupa sholat ya! Pengingat bunyi tiap 30 menit sampai kamu pencet Sudah.</div>
+      <div class="urgent-desc">Jangan lupa sholat ya! Pengingat bunyi tiap 30 menit sampai kamu pencet Sudah.</div>
       <div class="btn-grid-2">
         <button type="button" class="btn btn-white btn-sm" id="btnBannerConfirm">Sudah</button>
         <button type="button" class="btn btn-neutral btn-sm" id="btnBannerToSholat">Lihat Jadwal</button>
@@ -1111,7 +838,7 @@
             </div>
             <span class="badge badge-suci" id="cycleStatusPill">
               <span class="pulse-dot pulse-emerald"></span>
-              <span id="cycleStatusPillText">Suci</span>
+              <span>Suci</span>
             </span>
           </div>
 
@@ -1126,11 +853,11 @@
             </div>
             <div class="metric-box">
               <div class="metric-label">Lama Haid</div>
-              <div class="metric-val" style="color:#67e8f9" id="metricPeriodDur">7 Hari</div>
+              <div class="metric-val" style="color:#67e8f9" id="metricPeriodDur">6 Hari</div>
             </div>
           </div>
 
-          <div id="cycleActionRow">
+          <div>
             <button type="button" class="btn btn-rose btn-full" id="btnStartHaidToday">Mulai Haid Hari Ini</button>
             <div class="btn-grid-2 hidden" id="activeHaidActions">
               <button type="button" class="btn btn-emerald" id="btnFinishHaidToday">Selesai Haid (Suci)</button>
@@ -1139,7 +866,7 @@
           </div>
         </div>
 
-        <!-- Info Fase Tubuh Saat Ini (Detail & Mudah Dibaca) -->
+        <!-- Info Fase Tubuh Saat Ini -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
@@ -1159,13 +886,13 @@
         <!-- Kalender Realtime dengan Picker Bulan-Tahun Tak Terbatas -->
         <div class="card">
           <div class="cal-nav">
-            <button type="button" class="cal-arrow" id="btnCyclePrevMonth" aria-label="Bulan Sebelumnya">&lt;</button>
+            <button type="button" class="cal-arrow" id="btnCyclePrevMonth">&lt;</button>
             <button type="button" class="cal-picker-trigger" id="btnOpenCyclePicker">
               <span id="cycleMonthYearLabel">Desember 2026</span>
               <span>▾</span>
             </button>
             <button type="button" class="btn btn-rose-soft btn-sm" id="btnCycleJumpToday">Hari Ini</button>
-            <button type="button" class="cal-arrow" id="btnCycleNextMonth" aria-label="Bulan Berikutnya">&gt;</button>
+            <button type="button" class="cal-arrow" id="btnCycleNextMonth">&gt;</button>
           </div>
 
           <div class="cal-weekdays">
@@ -1210,7 +937,7 @@
           <div class="form-grid-2" style="padding-top:8px;border-top:1px solid var(--border)">
             <div class="form-group">
               <label class="form-label" for="inputUsualDur">Biasanya Haid (Hari)</label>
-              <input type="number" class="form-input" id="inputUsualDur" min="2" max="15" value="7" />
+              <input type="number" class="form-input" id="inputUsualDur" min="2" max="15" value="6" />
             </div>
             <div class="form-group">
               <label class="form-label" for="inputUsualCycle">Jarak Siklus (Hari)</label>
@@ -1223,7 +950,7 @@
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 2: SHOLAT (PENGINGAT REALTIME & ALARM 30 MENIT)             -->
+      <!-- TAB 2: SHOLAT (PENGINGAT REALTIME & NOTIFIKASI HP 30 MENIT)      -->
       <!-- =============================================================== -->
       <section class="tab-panel" id="panel-sholat">
 
@@ -1233,15 +960,20 @@
               <div class="card-title" id="sholatCityTitle">Jadwal Sholat Semarang (WIB)</div>
               <div class="card-subtitle" id="sholatDateSub">Selasa, 15 Desember 2026</div>
             </div>
-            <span class="badge badge-violet" id="nextPrayerCountdownBadge">Next: Maghrib</span>
+            <span class="badge badge-violet" id="nextPrayerCountdownBadge">Next: Isya</span>
           </div>
 
           <p class="card-subtitle">
-            Kalau belum pencet tombol <strong>Sudah</strong>, pengingat bakal bunyi terus tiap 30 menit sampai masuk waktu sholat berikutnya.
+            Kalau belum pencet tombol <strong>Sudah</strong>, pengingat bakal kirim notifikasi ke HP kamu tiap 30 menit sampai masuk waktu sholat berikutnya.
           </p>
 
+          <!-- Tombol Wajib untuk Izin Notifikasi HP -->
+          <button type="button" class="btn btn-emerald btn-full" id="btnEnablePhoneNotif">
+            Aktifkan Notifikasi HP
+          </button>
+
           <div class="btn-grid-2">
-            <button type="button" class="btn btn-amber-soft btn-sm" id="btnTestPrayerAlarm">Tes Pengingat (Dzuhur 11:45)</button>
+            <button type="button" class="btn btn-amber-soft btn-sm" id="btnTestPrayerAlarm">Tes Notif &amp; Alarm (Dzuhur 11:45)</button>
             <button type="button" class="btn btn-neutral btn-sm" id="btnUseGpsLocation">Lokasi GPS Sekarang</button>
           </div>
         </div>
@@ -1287,7 +1019,6 @@
       <!-- =============================================================== -->
       <section class="tab-panel" id="panel-puasa">
 
-        <!-- Penghitung Hutang Puasa (Qadha) -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -1296,7 +1027,7 @@
             </div>
             <div style="display:flex;align-items:center;gap:6px">
               <button type="button" class="cal-arrow" id="btnQadhaMinus">-</button>
-              <span style="min-width:28px;text-align:center;font-weight:800;font-size:15px" id="qadhaTotalDisplay">8</span>
+              <span style="min-width:26px;text-align:center;font-weight:800;font-size:15px" id="qadhaTotalDisplay">8</span>
               <button type="button" class="cal-arrow" id="btnQadhaPlus">+</button>
             </div>
           </div>
@@ -1310,10 +1041,8 @@
             <span>Semua ganti puasa Ramadhan kamu sudah selesai.</span>
           </div>
 
-          <p class="card-subtitle">Kalau kamu catat haid pas bulan Ramadhan, hutang puasa otomatis bertambah +1 hari.</p>
-
           <div class="btn-grid-2">
-            <button type="button" class="btn btn-amber" id="btnPlanTomorrowQadha">Jadwalkan Puasa Besok</button>
+            <button type="button" class="btn btn-amber" id="btnPlanTomorrowQadha">Rencana Puasa Besok</button>
             <button type="button" class="btn btn-emerald" id="btnCompleteTodayQadha">Selesai Puasa Hari Ini</button>
           </div>
         </div>
@@ -1325,7 +1054,7 @@
             <button type="button" class="btn btn-neutral btn-sm" id="btnCopyNiat">Salin Teks</button>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px" id="niatTabButtons">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px" id="niatTabButtons">
             <button type="button" class="chip-btn selected" data-niat="qadha">Niat Qadha</button>
             <button type="button" class="chip-btn" data-niat="sunnah">Niat Sunnah</button>
             <button type="button" class="chip-btn" data-niat="ramadhan">Ramadhan</button>
@@ -1340,7 +1069,7 @@
           </div>
         </div>
 
-        <!-- Kalender Puasa Interaktif (Dengan Label Tiap Tanggal!) -->
+        <!-- Kalender Puasa Interaktif -->
         <div class="card">
           <div class="cal-nav">
             <button type="button" class="cal-arrow" id="btnFastPrevMonth">&lt;</button>
@@ -1377,10 +1106,10 @@
           </div>
         </div>
 
-        <!-- Perkiraan Ramadhan Tahun Depan (Up-to-Date Sidang Isbat) -->
+        <!-- Perkiraan Ramadhan Tahun Depan -->
         <div class="card">
           <div class="card-title">Atur Perkiraan 1 Ramadhan Tahun Depan (2027)</div>
-          <p class="card-subtitle">Bisa kamu ubah kapan saja setelah pengumuman resmi Sidang Isbat tahun depan.</p>
+          <p class="card-subtitle">Bisa diubah kapan saja setelah pengumuman resmi Sidang Isbat tahun depan.</p>
           <div class="form-grid-2">
             <div class="form-group">
               <label class="form-label" for="inputRamadhan2027">1 Ramadhan 1448 H</label>
@@ -1398,7 +1127,107 @@
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 4: PANDUAN MANDI WAJIB                                      -->
+      <!-- TAB 4: DZIKIR, QUNUT SUBUH & CATATAN NGAJI HARIAN               -->
+      <!-- =============================================================== -->
+      <section class="tab-panel" id="panel-dzikir">
+
+        <!-- Catatan Ngaji Harian (Tanpa Reminder) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Catatan Ngaji Harian</div>
+              <div class="card-subtitle">Catat bacaan Al-Qur'an hari ini (santai tanpa pengingat/alarm).</div>
+            </div>
+            <button type="button" class="btn btn-violet btn-sm" id="btnContinueLastNgaji">Lanjut Terakhir</button>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="inputNgajiSurah">Nama Surat</label>
+              <input type="text" class="form-input" id="inputNgajiSurah" placeholder="Misal: Al-Baqarah" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputNgajiFrom">Dari Ayat</label>
+              <input type="number" class="form-input" id="inputNgajiFrom" min="1" placeholder="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputNgajiTo">Sampai Ayat</label>
+              <input type="number" class="form-input" id="inputNgajiTo" min="1" placeholder="15" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-emerald btn-full" id="btnSaveNgajiLog">Simpan Catatan Ngaji Hari Ini</button>
+
+          <div id="ngajiHistoryList" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+
+        <!-- Doa Qunut Sholat Subuh -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Doa Qunut Sholat Subuh</div>
+              <div class="card-subtitle">Dibaca saat berdiri i'tidal rakaat kedua sholat Subuh.</div>
+            </div>
+            <button type="button" class="btn btn-neutral btn-sm" id="btnCopyQunut">Salin</button>
+          </div>
+
+          <div class="btn-grid-2" id="qunutModeGroup">
+            <button type="button" class="chip-btn selected" data-qunut="munfarid">Sendiri (Munfarid)</button>
+            <button type="button" class="chip-btn" data-qunut="imam">Berjamaah (Imam)</button>
+          </div>
+
+          <div class="arabic-box">
+            <div class="arabic-text" id="qunutArabicText">اَللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ، وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ، وَبَارِكْ لِيْ فِيْمَا أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِيْ وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، وَأَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ</div>
+            <div class="latin-text" id="qunutLatinText">"Allahummahdinii fiiman hadait, wa 'aafinii fiiman 'aafait, wa tawallanii fiiman tawallait, wa baarik lii fiimaa a'thait, wa qinii syarra maa qadhait, fa innaka taqdhii wa laa yuqdhaa 'alaik, wa innahu laa yadzillu man waalait, wa laa ya'izzu man 'aadait, tabaarakta rabbanaa wa ta'aalait, fa lakal hamdu 'alaa maa qadhait, wa astaghfiruka wa atuubu ilaik, wa shallallaahu 'alaa sayyidinaa Muhammadinin-nabiyyil ummiyyi wa 'alaa aalihii wa shahbihii wa sallam."</div>
+            <div class="meaning-text" id="qunutMeaningText">Artinya: "Ya Allah, berilah aku petunjuk di antara orang-orang yang Engkau beri petunjuk, berilah aku kesehatan di antara orang-orang yang Engkau beri kesehatan, pimpinlah aku di antara orang-orang yang Engkau pimpin, berkahilah bagiku apa yang Engkau berikan, dan lindungilah aku dari keburukan apa yang Engkau tetapkan..."</div>
+          </div>
+        </div>
+
+        <!-- Dzikir & Doa Setelah Sholat Fardhu -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Dzikir &amp; Tasbih Setelah Sholat</div>
+              <div class="card-subtitle">Ketuk kartu tasbih di bawah untuk menghitung sampai 33x.</div>
+            </div>
+            <button type="button" class="btn btn-rose-soft btn-sm" id="btnResetTasbih">Reset 0</button>
+          </div>
+
+          <div class="arabic-box">
+            <div style="font-size:11.5px;font-weight:800;color:#6ee7b7">1. Istighfar (3x) &amp; Doa Keselamatan</div>
+            <div class="arabic-text">أَسْتَغْفِرُ اللهَ الْعَظِيْمَ (٣×) اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</div>
+            <div class="latin-text">"Astaghfirullaahal 'azhiim (3x). Allaahumma antas-salaam wa minkas-salaam tabaarakta yaa dzal jalaali wal ikraam."</div>
+          </div>
+
+          <div class="tasbih-grid" id="tasbihGrid">
+            <div class="tasbih-card" data-tasbih="subhanallah">
+              <span class="tasbih-arabic">سُبْحَانَ اللهِ</span>
+              <span class="tasbih-label">Subhanallah</span>
+              <span class="tasbih-count" id="countSubhanallah">0 / 33</span>
+            </div>
+            <div class="tasbih-card" data-tasbih="alhamdulillah">
+              <span class="tasbih-arabic">اَلْحَمْدُ لِلّٰهِ</span>
+              <span class="tasbih-label">Alhamdulillah</span>
+              <span class="tasbih-count" id="countAlhamdulillah">0 / 33</span>
+            </div>
+            <div class="tasbih-card" data-tasbih="allahuakbar">
+              <span class="tasbih-arabic">اَللهُ أَكْبَرُ</span>
+              <span class="tasbih-label">Allahu Akbar</span>
+              <span class="tasbih-count" id="countAllahuakbar">0 / 33</span>
+            </div>
+          </div>
+
+          <div class="arabic-box">
+            <div style="font-size:11.5px;font-weight:800;color:#fcd34d">Doa Setelah Sholat Fardhu</div>
+            <div class="arabic-text">اَللّٰهُمَّ أَعِنِّيْ عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+            <div class="latin-text">"Allaahumma a'innii 'alaa dzikrika wa syukrika wa husni 'ibaadatik. Rabbanaa aatinaa fid-dunyaa hasanah wa fil aakhirati hasanah wa qinaa 'adzaaban-naar."</div>
+            <div class="meaning-text">Artinya: "Ya Allah, tolonglah aku untuk selalu mengingat-Mu, bersyukur kepada-Mu, dan beribadah dengan baik kepada-Mu. Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka."</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 5: PANDUAN MANDI WAJIB                                      -->
       <!-- =============================================================== -->
       <section class="tab-panel" id="panel-mandi">
 
@@ -1410,10 +1239,12 @@
             </div>
             <span class="badge badge-suci" id="mandiStatusPill">Suci</span>
           </div>
-          <button type="button" class="btn btn-emerald btn-full" id="btnResetMandiDone">Tandai Sudah Mandi Wajib</button>
+          <div class="progress-track">
+            <div class="progress-fill" id="mandiProgressBar" style="width:0%"></div>
+          </div>
+          <button type="button" class="btn btn-emerald btn-full" id="btnResetMandiDone">Selesai Mandi Wajib (Suci)</button>
         </div>
 
-        <!-- Niat Mandi Wajib -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">Niat Mandi Wajib Setelah Haid</div>
@@ -1426,7 +1257,6 @@
           </div>
         </div>
 
-        <!-- 7 Langkah Mandi Wajib -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">7 Langkah Mandi Wajib Sesuai Syariat</div>
@@ -1437,20 +1267,45 @@
       </section>
 
       <!-- =============================================================== -->
-      <!-- TAB 5: PROFIL & PENGATURAN                                      -->
+      <!-- TAB 6: PROFIL, LOGO & NAMA APP CUSTOM                           -->
       <!-- =============================================================== -->
       <section class="tab-panel" id="panel-profil">
 
+        <!-- Custom Nama & Logo Aplikasi -->
         <div class="card">
-          <div class="card-header">
-            <div class="card-title">Profil Pribadi</div>
-            <label for="inputAvatarUpload" class="btn btn-neutral btn-sm" style="cursor:pointer">Ganti Foto</label>
-            <input type="file" id="inputAvatarUpload" accept="image/*" class="hidden" />
+          <div class="card-title">Nama &amp; Logo Aplikasi</div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="preview-circle" id="profLogoPreviewBox">
+              <svg id="profDefaultLogoSvg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="2.2">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+              <img id="profCustomLogoImg" class="hidden" alt="Logo App" />
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+              <label for="inputLogoUpload" class="btn btn-neutral btn-sm" style="cursor:pointer">Upload / Ganti Logo App</label>
+              <input type="file" id="inputLogoUpload" accept="image/*" class="hidden" />
+              <button type="button" class="btn btn-rose-soft btn-sm" id="btnResetAppLogo">Pakai Logo Bawaan</button>
+            </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="inputWebTitle">Nama Aplikasi</label>
+            <label class="form-label" for="inputWebTitle">Nama Aplikasi (Header)</label>
             <input type="text" class="form-input" id="inputWebTitle" value="MyCycle & Sholat" />
+          </div>
+        </div>
+
+        <!-- Profil Pribadi (Tanpa Status & Agama) -->
+        <div class="card">
+          <div class="card-title">Profil Pribadi</div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="preview-circle" id="profAvatarPreviewBox">
+              <span id="profAvatarInitials">VC</span>
+              <img id="profAvatarImg" class="hidden" alt="Foto Profil" />
+            </div>
+            <div style="flex:1">
+              <label for="inputAvatarUpload" class="btn btn-neutral btn-sm btn-full" style="cursor:pointer">Ganti Foto Profil</label>
+              <input type="file" id="inputAvatarUpload" accept="image/*" class="hidden" />
+            </div>
           </div>
 
           <div class="form-grid-2">
@@ -1464,28 +1319,18 @@
             </div>
           </div>
 
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label class="form-label" for="inputProfStatus">Status / Sekolah</label>
-              <input type="text" class="form-input" id="inputProfStatus" value="Pelajar • Islam" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="inputProfCity">Kota Domisili</label>
-              <input type="text" class="form-input" id="inputProfCity" value="Semarang" />
-            </div>
-          </div>
-
           <div class="form-group">
-            <label class="form-label" for="inputProfMotto">Motto / Catatan</label>
+            <label class="form-label" for="inputProfMotto">Motto / Catatan Pribadi</label>
             <input type="text" class="form-input" id="inputProfMotto" value="Istiqomah jaga ibadah & kesehatan" />
           </div>
 
-          <button type="button" class="btn btn-rose btn-full" id="btnSaveProfile">Simpan Profil</button>
+          <button type="button" class="btn btn-rose btn-full" id="btnSaveProfile">Simpan Profil &amp; Tampilan</button>
         </div>
 
+        <!-- Backup JSON -->
         <div class="card">
-          <div class="card-title">Simpan &amp; Pulihkan Data Jangka Panjang</div>
-          <p class="card-subtitle">Unduh file backup JSON kapan saja supaya riwayat siklus dan puasamu aman selamanya.</p>
+          <div class="card-title">Backup &amp; Pulihkan Data Jangka Panjang</div>
+          <p class="card-subtitle">Simpan file JSON kapan saja supaya riwayat siklus, qadha puasa, dan catatan ngaji aman selamanya.</p>
           <div class="btn-grid-2">
             <button type="button" class="btn btn-neutral" id="btnExportData">Export JSON</button>
             <label for="inputImportData" class="btn btn-neutral" style="cursor:pointer">Import JSON</label>
@@ -1497,7 +1342,7 @@
 
     </main>
 
-    <!-- BOTTOM NAVIGATION (5 TOMBOL SERAGAM) -->
+    <!-- BOTTOM NAVIGATION (6 TAB SERAGAM) -->
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active" data-tab="kalender">
         <span>Kalender</span>
@@ -1509,6 +1354,9 @@
       <button type="button" class="nav-btn" data-tab="puasa">
         <span>Puasa</span>
         <span class="nav-dot hidden" id="navDotPuasa" style="background:var(--amber)"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="dzikir">
+        <span>Dzikir &amp; Ngaji</span>
       </button>
       <button type="button" class="nav-btn" data-tab="mandi">
         <span>Mandi Wajib</span>
@@ -1616,7 +1464,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'mycycle_sholat_v4_indo';
+      const STORAGE_KEY = 'mycycle_sholat_v5_final';
       let memoryFallbackStorage = null;
 
       const MONTHS = [
@@ -1661,6 +1509,19 @@
         }
       };
 
+      const QUNUT_DATA = {
+        munfarid: {
+          arabic: 'اَللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ، وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ، وَبَارِكْ لِيْ فِيْمَا أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِيْ وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، وَأَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ',
+          latin: '"Allahummahdinii fiiman hadait, wa \'aafinii fiiman \'aafait, wa tawallanii fiiman tawallait, wa baarik lii fiimaa a\'thait, wa qinii syarra maa qadhait, fa innaka taqdhii wa laa yuqdhaa \'alaik, wa innahu laa yadzillu man waalait, wa laa ya\'izzu man \'aadait, tabaarakta rabbanaa wa ta\'aalait, fa lakal hamdu \'alaa maa qadhait, wa astaghfiruka wa atuubu ilaik, wa shallallaahu \'alaa sayyidinaa Muhammadinin-nabiyyil ummiyyi wa \'alaa aalihii wa shahbihii wa sallam."',
+          meaning: 'Artinya: "Ya Allah, berilah aku petunjuk di antara orang-orang yang Engkau beri petunjuk, berilah aku kesehatan di antara orang-orang yang Engkau beri kesehatan, pimpinlah aku di antara orang-orang yang Engkau pimpin, berkahilah bagiku apa yang Engkau berikan, dan lindungilah aku dari keburukan apa yang Engkau tetapkan..."'
+        },
+        imam: {
+          arabic: 'اَللّٰهُمَّ اهْدِنَا فِيْمَنْ هَدَيْتَ، وَعَافِنَا فِيْمَنْ عَافَيْتَ، وَتَوَلَّنَا فِيْمَنْ تَوَلَّيْتَ، وَبَارِكْ لَنَا فِيْمَا أَعْطَيْتَ، وَقِنَا شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِيْ وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، وَنَسْتَغْفِرُكَ وَنَتُوْبُ إِلَيْكَ، وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ',
+          latin: '"Allahummahdinaa fiiman hadait, wa \'aafinaa fiiman \'aafait, wa tawallanaa fiiman tawallait, wa baarik lanaa fiimaa a\'thait, wa qinaa syarra maa qadhait, fa innaka taqdhii wa laa yuqdhaa \'alaik, wa innahu laa yadzillu man waalait, wa laa ya\'izzu man \'aadait, tabaarakta rabbanaa wa ta\'aalait, fa lakal hamdu \'alaa maa qadhait, wa nastaghfiruka wa natuubu ilaik, wa shallallaahu \'alaa sayyidinaa Muhammadinin-nabiyyil ummiyyi wa \'alaa aalihii wa shahbihii wa sallam."',
+          meaning: 'Artinya: "Ya Allah, berilah kami petunjuk di antara orang-orang yang Engkau beri petunjuk, berilah kami kesehatan di antara orang-orang yang Engkau beri kesehatan, pimpinlah kami di antara orang-orang yang Engkau pimpin, berkahilah bagi kami apa yang Engkau berikan..."'
+        }
+      };
+
       const MANDI_STEPS = [
         { title: '1. Membaca niat dalam hati bersamaan basuhan air pertama', desc: 'Niat menghilangkan hadas besar haid karena Allah Ta\'ala.' },
         { title: '2. Mencuci kedua telapak tangan 3 kali', desc: 'Basuh kedua telapak tangan sampai pergelangan sebelum menyentuh air.' },
@@ -1668,7 +1529,7 @@
         { title: '4. Berwudhu sempurna seperti wudhu hendak sholat', desc: 'Lakukan gerakan wudhu berurutan dari berkumur sampai membasuh kedua kaki.' },
         { title: '5. Menyela-nyela pangkal rambut dengan jari basah', desc: 'Masukkan jari basah ke sela rambut sampai air menyentuh kulit kepala.' },
         { title: '6. Menyiram kepala 3 kali hingga merata', desc: 'Guyur kepala sebanyak 3 kali sampai seluruh rambut basah merata.' },
-        { title: '7. Mengguyur seluruh tubuh dari ujung rambut ke kaki (kanan lalu kiri)', desc: 'Pastikan lipatan kulit (telinga, ketiak, pusar, sela jari) terkena air.' }
+        { title: '7. Mengguyur seluruh tubuh dari ujung rambut ke kaki (kanan 3x lalu kiri 3x)', desc: 'Pastikan lipatan kulit (telinga, ketiak, pusar, sela jari) terkena air.' }
       ];
 
       function safeSave(dataObj) {
@@ -1730,15 +1591,15 @@
         return {
           profile: {
             webTitle: 'MyCycle & Sholat',
+            appLogo: '',
             name: 'Vica',
             age: 17,
-            status: 'Pelajar • Islam',
             city: 'Semarang',
             motto: 'Istiqomah jaga ibadah & kesehatan',
             avatar: ''
           },
           cycle: {
-            usualDuration: 7,
+            usualDuration: 6,
             usualCycleLen: 28,
             periodDates: [], // Default Suci!
             dayLogs: {},
@@ -1758,6 +1619,11 @@
             ramadhan2027Start: '2027-02-08',
             ramadhanDays: 30,
             logs: {}
+          },
+          dzikir: {
+            qunutMode: 'munfarid',
+            tasbih: { subhanallah: 0, alhamdulillah: 0, allahuakbar: 0 },
+            ngajiLogs: []
           }
         };
       }
@@ -1770,7 +1636,8 @@
           profile: Object.assign({}, def.profile, loaded.profile || {}),
           cycle: Object.assign({}, def.cycle, loaded.cycle || {}),
           sholat: Object.assign({}, def.sholat, loaded.sholat || {}),
-          puasa: Object.assign({}, def.puasa, loaded.puasa || {})
+          puasa: Object.assign({}, def.puasa, loaded.puasa || {}),
+          dzikir: Object.assign({}, def.dzikir, loaded.dzikir || {})
         };
       })();
 
@@ -1785,6 +1652,7 @@
       let modalFastISO = todayISO();
       let activeNiatKey = 'qadha';
       let toastTimeout = null;
+      let swRegistration = null;
 
       function showToast(msg) {
         const el = document.getElementById('toastBox');
@@ -1794,11 +1662,11 @@
         clearTimeout(toastTimeout);
         toastTimeout = setTimeout(function () {
           el.classList.remove('show');
-        }, 2800);
+        }, 3000);
       }
 
       // =====================================================================
-      // LOGIKA SIKLUS & 4 FASE
+      // SIKLUS HAID & 4 FASE
       // =====================================================================
       function getEpisodes() {
         const sorted = Array.from(new Set(state.cycle.periodDates)).sort();
@@ -1819,7 +1687,7 @@
 
       function getCycleStats() {
         const episodes = getEpisodes();
-        const usualDur = Number(state.cycle.usualDuration) || 7;
+        const usualDur = Number(state.cycle.usualDuration) || 6;
         const usualLen = Number(state.cycle.usualCycleLen) || 28;
 
         let avgDur = usualDur;
@@ -1955,7 +1823,7 @@
         const today = todayISO();
         const isTodayHaid = state.cycle.periodDates.indexOf(today) !== -1;
         const stats = getCycleStats();
-        const usualDur = Number(state.cycle.usualDuration) || 7;
+        const usualDur = Number(state.cycle.usualDuration) || 6;
         const latestEp = stats.episodes.length > 0 ? stats.episodes[stats.episodes.length - 1] : null;
 
         let showReminder = false;
@@ -1976,12 +1844,26 @@
       }
 
       // =====================================================================
-      // JADWAL SHOLAT REALTIME SEMARANG & PENGINGAT 30 MENIT
+      // JADWAL SHOLAT REALTIME & NOTIFIKASI HP TIAP 30 MENIT
       // =====================================================================
       function getPrayerScheduleForToday() {
         const now = new Date();
         const preset = CITY_PRESETS[state.sholat.cityKey] || state.sholat.gpsCoords || CITY_PRESETS.semarang;
         const offset = Number(state.sholat.offsetMins) || 0;
+
+        // Default Semarang calibrated with Dzuhur 11:45 WIB
+        if (state.sholat.cityKey === 'semarang' && offset === 0) {
+          return {
+            label: 'Semarang (WIB)',
+            list: [
+              { key: 'subuh', name: 'Subuh', mins: 4 * 60 + 2, time: '04:02' },
+              { key: 'dzuhur', name: 'Dzuhur', mins: 11 * 60 + 45, time: '11:45' },
+              { key: 'ashar', name: 'Ashar', mins: 15 * 60 + 10, time: '15:10' },
+              { key: 'maghrib', name: 'Maghrib', mins: 17 * 60 + 58, time: '17:58' },
+              { key: 'isya', name: 'Isya', mins: 19 * 60 + 12, time: '19:12' }
+            ]
+          };
+        }
 
         const startYear = new Date(now.getFullYear(), 0, 0);
         const dayOfYear = Math.floor((now - startYear) / 86400000);
@@ -2009,15 +1891,16 @@
           return pad2(Math.floor(w / 60)) + ':' + pad2(w % 60);
         }
 
-        const list = [
-          { key: 'subuh', name: 'Subuh', mins: subuhMins, time: fmtMins(subuhMins) },
-          { key: 'dzuhur', name: 'Dzuhur', mins: dzuhurMins, time: fmtMins(dzuhurMins) },
-          { key: 'ashar', name: 'Ashar', mins: asharMins, time: fmtMins(asharMins) },
-          { key: 'maghrib', name: 'Maghrib', mins: maghribMins, time: fmtMins(maghribMins) },
-          { key: 'isya', name: 'Isya', mins: isyaMins, time: fmtMins(isyaMins) }
-        ];
-
-        return { label: preset.label, list: list };
+        return {
+          label: preset.label,
+          list: [
+            { key: 'subuh', name: 'Subuh', mins: subuhMins, time: fmtMins(subuhMins) },
+            { key: 'dzuhur', name: 'Dzuhur', mins: dzuhurMins, time: fmtMins(dzuhurMins) },
+            { key: 'ashar', name: 'Ashar', mins: asharMins, time: fmtMins(asharMins) },
+            { key: 'maghrib', name: 'Maghrib', mins: maghribMins, time: fmtMins(maghribMins) },
+            { key: 'isya', name: 'Isya', mins: isyaMins, time: fmtMins(isyaMins) }
+          ]
+        };
       }
 
       function playAlarmChime() {
@@ -2030,20 +1913,35 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(587.33, ctx.currentTime);
           osc.frequency.setValueAtTime(880, ctx.currentTime + 0.25);
-          gain.gain.setValueAtTime(0.1, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.75);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          osc.stop(ctx.currentTime + 0.8);
+          osc.stop(ctx.currentTime + 0.85);
         } catch (e) {}
       }
 
-      function triggerBrowserNotification(title, body) {
-        if ('Notification' in window && Notification.permission === 'granted') {
-          try {
-            new Notification(title, { body: body });
-          } catch (e) {}
+      function sendPhoneNotification(title, body, tagKey) {
+        if (!('Notification' in window)) return;
+        if (Notification.permission !== 'granted') return;
+
+        const options = {
+          body: body,
+          tag: tagKey || 'mycycle-sholat-reminder',
+          renotify: true,
+          vibrate: [250, 120, 250],
+          requireInteraction: true
+        };
+
+        // 1. Lewat Service Worker jika tersedia (paling handal di Android/PWA)
+        if (swRegistration && typeof swRegistration.showNotification === 'function') {
+          swRegistration.showNotification(title, options).catch(function () {
+            try { new Notification(title, options); } catch (e) {}
+          });
+        } else {
+          // 2. Fallback langsung lewat browser Notification API
+          try { new Notification(title, options); } catch (e) {}
         }
       }
 
@@ -2079,7 +1977,7 @@
 
         let urgentPrayer = null;
         let repeatSecsLeft = 0;
-        const INTERVAL_MS = 30 * 60 * 1000;
+        const INTERVAL_MS = 30 * 60 * 1000; // 30 menit = 1.800.000 ms
 
         if (!isHaid && currentWindowPrayer && !confirmedToday[currentWindowPrayer.key]) {
           urgentPrayer = currentWindowPrayer;
@@ -2091,9 +1989,10 @@
             state.sholat.lastRemindedAt[remKey] = nowTs;
             safeSave(state);
             playAlarmChime();
-            triggerBrowserNotification(
+            sendPhoneNotification(
               'Waktunya Sholat ' + currentWindowPrayer.name + ' (' + currentWindowPrayer.time + ')',
-              'Jangan lupa sholat ya! Pengingat berulang tiap 30 menit sampai kamu pencet Sudah.'
+              'Jangan lupa sholat ya! Pengingat berulang tiap 30 menit sampai kamu pencet Sudah.',
+              'sholat-' + remKey
             );
           }
 
@@ -2115,7 +2014,7 @@
       }
 
       // =====================================================================
-      // KALENDER PUASA & HIJRIAH DETAIL (SENIN-KAMIS, BIDH, RAMADHAN, HARAM)
+      // KALENDER PUASA & HIJRIAH DETAIL
       // =====================================================================
       function getHijriInfo(iso) {
         const ramStart = state.puasa.ramadhan2027Start || '2027-02-08';
@@ -2199,6 +2098,7 @@
         renderKalenderTab();
         renderSholatTab();
         renderPuasaTab();
+        renderDzikirTab();
         renderMandiTab();
         renderProfilTab();
       }
@@ -2210,19 +2110,17 @@
         const isHaid = state.cycle.periodDates.indexOf(today) !== -1;
 
         document.getElementById('headerAppTitle').textContent = p.webTitle || 'MyCycle & Sholat';
-        document.getElementById('headerSubtitle').textContent = p.name + ' (' + p.age + ' th) • ' + p.city;
+        document.getElementById('headerSubtitle').textContent = p.name + ' (' + p.age + ' th) • ' + (p.city || 'Semarang');
 
-        const initials = (p.name || 'VC').trim().slice(0, 2).toUpperCase();
-        const imgEl = document.getElementById('headerAvatarImg');
-        const initEl = document.getElementById('headerInitials');
-        if (p.avatar) {
-          imgEl.src = p.avatar;
-          imgEl.classList.remove('hidden');
-          initEl.classList.add('hidden');
+        const logoImg = document.getElementById('headerCustomLogoImg');
+        const logoSvg = document.getElementById('headerDefaultLogoSvg');
+        if (p.appLogo) {
+          logoImg.src = p.appLogo;
+          logoImg.classList.remove('hidden');
+          logoSvg.classList.add('hidden');
         } else {
-          imgEl.classList.add('hidden');
-          initEl.classList.remove('hidden');
-          initEl.textContent = initials;
+          logoImg.classList.add('hidden');
+          logoSvg.classList.remove('hidden');
         }
 
         const badge = document.getElementById('headerStatusBadge');
@@ -2275,23 +2173,19 @@
         document.getElementById('metricCycleLen').textContent = stats.avgLen + ' Hari';
         document.getElementById('metricPeriodDur').textContent = stats.avgDur + ' Hari';
 
-        // Info Fase Tubuh Saat Ini
         document.getElementById('phasePulseDot').className = 'pulse-dot ' + todayEval.pulseClass;
         document.getElementById('phaseCardTitle').textContent = todayEval.title;
         document.getElementById('phaseCardBadge').textContent = todayEval.badge;
         document.getElementById('phaseCardDesc').textContent = todayEval.desc;
         document.getElementById('phaseCardTips').textContent = todayEval.tips;
 
-        // Grid Kalender Siklus
         document.getElementById('cycleMonthYearLabel').textContent = MONTHS[cycleMonth] + ' ' + cycleYear;
         const firstDow = new Date(cycleYear, cycleMonth, 1).getDay();
         const totalDays = new Date(cycleYear, cycleMonth + 1, 0).getDate();
         const grid = document.getElementById('cycleCalendarGrid');
 
         let html = '';
-        for (let i = 0; i < firstDow; i++) {
-          html += '<div class="cal-cell empty"></div>';
-        }
+        for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell empty"></div>';
         for (let d = 1; d <= totalDays; d++) {
           const iso = cycleYear + '-' + pad2(cycleMonth + 1) + '-' + pad2(d);
           const ev = evaluateCycleDate(iso);
@@ -2325,7 +2219,6 @@
         }
         grid.innerHTML = html;
 
-        // Daftar Riwayat Bulan Lalu
         document.getElementById('inputUsualDur').value = state.cycle.usualDuration;
         document.getElementById('inputUsualCycle').value = state.cycle.usualCycleLen;
         document.getElementById('historyCountBadge').textContent = stats.episodes.length + ' Siklus';
@@ -2356,6 +2249,22 @@
         document.getElementById('nextPrayerCountdownBadge').textContent = 'Next: ' + ev.nextPrayer.name + ' (' + ev.nextPrayer.time + ')';
         document.getElementById('selectSholatCity').value = state.sholat.cityKey;
         document.getElementById('inputTimeOffset').value = state.sholat.offsetMins;
+
+        // Status Izin Notifikasi HP
+        const notifBtn = document.getElementById('btnEnablePhoneNotif');
+        if (!('Notification' in window)) {
+          notifBtn.textContent = 'Browser Ini Tidak Mendukung Notifikasi HP';
+          notifBtn.className = 'btn btn-neutral btn-full';
+        } else if (Notification.permission === 'granted') {
+          notifBtn.textContent = '✓ Notifikasi HP Aktif (Tiap 30 Menit)';
+          notifBtn.className = 'btn btn-emerald-soft btn-full';
+        } else if (Notification.permission === 'denied') {
+          notifBtn.textContent = 'Notifikasi Diblokir (Buka Pengaturan Browser untuk Izinkan)';
+          notifBtn.className = 'btn btn-rose-soft btn-full';
+        } else {
+          notifBtn.textContent = 'Aktifkan Notifikasi HP (Wajib Biar Muncul di HP)';
+          notifBtn.className = 'btn btn-emerald btn-full';
+        }
 
         const haidBox = document.getElementById('sholatHaidNotice');
         if (ev.isHaid) haidBox.classList.remove('hidden');
@@ -2447,12 +2356,11 @@
           btnTom.textContent = 'Besok Dijadwalkan ✓';
           btnTom.className = 'btn btn-amber-soft';
         } else {
-          btnTom.textContent = 'Jadwalkan Puasa Besok';
+          btnTom.textContent = 'Rencana Puasa Besok';
           btnTom.className = 'btn btn-amber';
         }
 
-        const niatBtns = document.querySelectorAll('#niatTabButtons .chip-btn');
-        niatBtns.forEach(function (b) {
+        document.querySelectorAll('#niatTabButtons .chip-btn').forEach(function (b) {
           if (b.getAttribute('data-niat') === activeNiatKey) b.classList.add('selected');
           else b.classList.remove('selected');
         });
@@ -2462,7 +2370,6 @@
         document.getElementById('niatLatinText').textContent = nd.latin;
         document.getElementById('niatMeaningText').textContent = nd.meaning;
 
-        // Grid Kalender Puasa dengan Tag Jenis Puasa di Setiap Tanggal!
         document.getElementById('fastMonthYearLabel').textContent = MONTHS[fastMonth] + ' ' + fastYear;
         const midHijri = getHijriInfo(fastYear + '-' + pad2(fastMonth + 1) + '-15');
         document.getElementById('fastHijriLabel').textContent = midHijri.hMonth + ' ' + midHijri.hYear + ' H';
@@ -2476,9 +2383,7 @@
         const grid = document.getElementById('fastCalendarGrid');
 
         let html = '';
-        for (let i = 0; i < firstDow; i++) {
-          html += '<div class="cal-cell empty"></div>';
-        }
+        for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell empty"></div>';
         for (let d = 1; d <= totalDays; d++) {
           const iso = fastYear + '-' + pad2(fastMonth + 1) + '-' + pad2(d);
           const isHaid = state.cycle.periodDates.indexOf(iso) !== -1;
@@ -2513,6 +2418,51 @@
         grid.innerHTML = html;
       }
 
+      function renderDzikirTab() {
+        // Catatan Ngaji Harian
+        const logs = state.dzikir.ngajiLogs || [];
+        const listEl = document.getElementById('ngajiHistoryList');
+        if (logs.length === 0) {
+          listEl.innerHTML = '<p class="card-subtitle" style="text-align:center;padding:4px 0">Belum ada catatan ngaji. Yuk catat bacaanmu hari ini!</p>';
+        } else {
+          listEl.innerHTML = logs.slice().reverse().map(function (item, revIdx) {
+            const origIdx = logs.length - 1 - revIdx;
+            return (
+              '<div class="history-item">' +
+                '<div>' +
+                  '<div style="font-size:12px;font-weight:800">QS. ' + item.surah + ' • Ayat ' + item.from + ' – ' + item.to + '</div>' +
+                  '<div style="font-size:10.5px;color:var(--text-sub)">' + formatIndo(item.date, true) + '</div>' +
+                '</div>' +
+                '<button type="button" class="btn btn-rose-soft btn-sm" data-del-ngaji="' + origIdx + '">Hapus</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Doa Qunut
+        const mode = state.dzikir.qunutMode || 'munfarid';
+        document.querySelectorAll('#qunutModeGroup .chip-btn').forEach(function (b) {
+          if (b.getAttribute('data-qunut') === mode) b.classList.add('selected');
+          else b.classList.remove('selected');
+        });
+        const qData = QUNUT_DATA[mode] || QUNUT_DATA.munfarid;
+        document.getElementById('qunutArabicText').textContent = qData.arabic;
+        document.getElementById('qunutLatinText').textContent = qData.latin;
+        document.getElementById('qunutMeaningText').textContent = qData.meaning;
+
+        // Tasbih Digital 33x
+        const t = state.dzikir.tasbih || { subhanallah: 0, alhamdulillah: 0, allahuakbar: 0 };
+        document.getElementById('countSubhanallah').textContent = t.subhanallah + ' / 33';
+        document.getElementById('countAlhamdulillah').textContent = t.alhamdulillah + ' / 33';
+        document.getElementById('countAllahuakbar').textContent = t.allahuakbar + ' / 33';
+
+        document.querySelectorAll('#tasbihGrid .tasbih-card').forEach(function (card) {
+          const k = card.getAttribute('data-tasbih');
+          if ((t[k] || 0) >= 33) card.classList.add('completed');
+          else card.classList.remove('completed');
+        });
+      }
+
       function renderMandiTab() {
         const check = checkMandiWajibStatus();
         const pill = document.getElementById('mandiStatusPill');
@@ -2530,6 +2480,7 @@
 
         const checkedArr = state.cycle.mandiStepsChecked || [];
         document.getElementById('mandiStepCounter').textContent = checkedArr.length + ' / 7';
+        document.getElementById('mandiProgressBar').style.width = Math.round((checkedArr.length / 7) * 100) + '%';
 
         const container = document.getElementById('mandiChecklistContainer');
         container.innerHTML = MANDI_STEPS.map(function (st, idx) {
@@ -2548,12 +2499,33 @@
 
       function renderProfilTab() {
         const p = state.profile;
-        document.getElementById('inputWebTitle').value = p.webTitle;
-        document.getElementById('inputProfName').value = p.name;
-        document.getElementById('inputProfAge').value = p.age;
-        document.getElementById('inputProfStatus').value = p.status || 'Pelajar • Islam';
-        document.getElementById('inputProfCity').value = p.city;
-        document.getElementById('inputProfMotto').value = p.motto;
+        document.getElementById('inputWebTitle').value = p.webTitle || 'MyCycle & Sholat';
+        document.getElementById('inputProfName').value = p.name || 'Vica';
+        document.getElementById('inputProfAge').value = p.age || 17;
+        document.getElementById('inputProfMotto').value = p.motto || '';
+
+        const logoImg = document.getElementById('profCustomLogoImg');
+        const logoSvg = document.getElementById('profDefaultLogoSvg');
+        if (p.appLogo) {
+          logoImg.src = p.appLogo;
+          logoImg.classList.remove('hidden');
+          logoSvg.classList.add('hidden');
+        } else {
+          logoImg.classList.add('hidden');
+          logoSvg.classList.remove('hidden');
+        }
+
+        const avImg = document.getElementById('profAvatarImg');
+        const avInit = document.getElementById('profAvatarInitials');
+        if (p.avatar) {
+          avImg.src = p.avatar;
+          avImg.classList.remove('hidden');
+          avInit.classList.add('hidden');
+        } else {
+          avImg.classList.add('hidden');
+          avInit.classList.remove('hidden');
+          avInit.textContent = (p.name || 'VC').trim().slice(0, 2).toUpperCase();
+        }
       }
 
       // =====================================================================
@@ -2629,7 +2601,6 @@
         document.getElementById('fastModalHijriSub').textContent = hInfo.hDay + ' ' + hInfo.hMonth + ' ' + hInfo.hYear + ' H';
         document.getElementById('fastModalInfoBox').textContent = hInfo.detailLabel;
 
-        // Update preview box di tab puasa juga
         const previewEl = document.getElementById('fastSelectedDayPreview');
         if (previewEl) {
           previewEl.textContent = formatIndo(iso, true) + ' (' + hInfo.hDay + ' ' + hInfo.hMonth + '): ' + (isHaid ? 'Lagi haid (tidak boleh puasa).' : hInfo.detailLabel);
@@ -2672,7 +2643,7 @@
       }
 
       // =====================================================================
-      // JAM REALTIME
+      // JAM REALTIME & PENGECEKAN ALARM TIAP DETIK
       // =====================================================================
       let lastPrayerCheckMinute = -1;
       function updateRealtimeClock() {
@@ -2696,17 +2667,34 @@
         }
       }
 
+      function copyToClipboard(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
       // =====================================================================
       // EVENT LISTENERS
       // =====================================================================
       function initApp() {
+        // Daftarkan Service Worker jika tersedia
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').then(function (reg) {
+            swRegistration = reg;
+          }).catch(function () {});
+        }
+
         document.querySelectorAll('.nav-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             switchTab(btn.getAttribute('data-tab'));
           });
         });
 
-        document.getElementById('btnHeaderAvatar').addEventListener('click', function () {
+        document.getElementById('headerLogoBox').addEventListener('click', function () {
           switchTab('profil');
         });
 
@@ -2782,9 +2770,7 @@
 
         document.getElementById('cycleCalendarGrid').addEventListener('click', function (e) {
           const cell = e.target.closest('[data-cycle-iso]');
-          if (cell) {
-            openCycleDayModal(cell.getAttribute('data-cycle-iso'));
-          }
+          if (cell) openCycleDayModal(cell.getAttribute('data-cycle-iso'));
         });
 
         document.getElementById('btnSavePastRange').addEventListener('click', function () {
@@ -2805,9 +2791,7 @@
           }
           let cur = s;
           while (cur <= end) {
-            if (state.cycle.periodDates.indexOf(cur) === -1) {
-              state.cycle.periodDates.push(cur);
-            }
+            if (state.cycle.periodDates.indexOf(cur) === -1) state.cycle.periodDates.push(cur);
             cur = addDays(cur, 1);
           }
           state.cycle.periodDates.sort();
@@ -2832,7 +2816,7 @@
         });
 
         document.getElementById('inputUsualDur').addEventListener('change', function (e) {
-          state.cycle.usualDuration = Math.max(2, Math.min(15, Number(e.target.value) || 7));
+          state.cycle.usualDuration = Math.max(2, Math.min(15, Number(e.target.value) || 6));
           safeSave(state);
           renderKalenderTab();
         });
@@ -2882,7 +2866,28 @@
           showToast('Catatan tanggal disimpan.');
         });
 
-        // Tab 2: Sholat
+        // Tab 2: Sholat & Notifikasi HP
+        document.getElementById('btnEnablePhoneNotif').addEventListener('click', function () {
+          if (!('Notification' in window)) {
+            showToast('Browser ini tidak mendukung fitur notifikasi HP.');
+            return;
+          }
+          Notification.requestPermission().then(function (perm) {
+            renderSholatTab();
+            if (perm === 'granted') {
+              playAlarmChime();
+              sendPhoneNotification(
+                'Notifikasi Sholat Aktif!',
+                'Alhamdulillah, pengingat sholat akan muncul di bar notifikasi HP tiap 30 menit sampai kamu pencet Sudah.',
+                'test-enable-notif'
+              );
+              showToast('Berhasil! Notifikasi HP sudah diizinkan.');
+            } else {
+              showToast('Izin notifikasi belum diberikan di browser HP.');
+            }
+          });
+        });
+
         document.getElementById('prayerChecklistContainer').addEventListener('click', function (e) {
           const btn = e.target.closest('[data-toggle-prayer]');
           if (!btn) return;
@@ -2900,17 +2905,22 @@
             showToast('Statusmu lagi Haid jadi alarm sholat wajib dijeda.');
             return;
           }
+          const runTest = function () {
+            const today = todayISO();
+            if (!state.sholat.confirmed[today]) state.sholat.confirmed[today] = {};
+            delete state.sholat.confirmed[today].dzuhur;
+            delete state.sholat.lastRemindedAt[today + '_dzuhur'];
+            state.sholat.testPrayerKey = 'dzuhur';
+            safeSave(state);
+            renderSholatTab();
+            showToast('Tes notifikasi Dzuhur (11:45) terkirim! Cek bar notifikasi HP kamu.');
+          };
+
           if ('Notification' in window && Notification.permission === 'default') {
-            Notification.requestPermission();
+            Notification.requestPermission().then(runTest);
+          } else {
+            runTest();
           }
-          const today = todayISO();
-          if (!state.sholat.confirmed[today]) state.sholat.confirmed[today] = {};
-          delete state.sholat.confirmed[today].dzuhur;
-          delete state.sholat.lastRemindedAt[today + '_dzuhur'];
-          state.sholat.testPrayerKey = 'dzuhur';
-          safeSave(state);
-          renderSholatTab();
-          showToast('Tes pengingat Dzuhur (11:45) aktif! Coba pencet tombol Sudah.');
         });
 
         document.getElementById('btnUseGpsLocation').addEventListener('click', function () {
@@ -2984,7 +2994,7 @@
           }
           if (state.puasa.logs[tom] === 'planned') {
             delete state.puasa.logs[tom];
-            showToast('Jadwal puasa besok dibatalkan.');
+            showToast('Rencana puasa besok dibatalkan.');
           } else {
             state.puasa.logs[tom] = 'planned';
             activeNiatKey = 'qadha';
@@ -3018,14 +3028,7 @@
 
         document.getElementById('btnCopyNiat').addEventListener('click', function () {
           const nd = NIAT_DATA[activeNiatKey] || NIAT_DATA.qadha;
-          const text = nd.title + '\n' + nd.arabic + '\n' + nd.latin + '\n' + nd.meaning;
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('Teks niat berhasil disalin.');
+          copyToClipboard(nd.title + '\n' + nd.arabic + '\n' + nd.latin + '\n' + nd.meaning, 'Teks niat disalin.');
         });
 
         document.getElementById('btnFastPrevMonth').addEventListener('click', function () {
@@ -3060,9 +3063,7 @@
 
         document.getElementById('fastCalendarGrid').addEventListener('click', function (e) {
           const cell = e.target.closest('[data-fast-iso]');
-          if (cell) {
-            openFastDayModal(cell.getAttribute('data-fast-iso'));
-          }
+          if (cell) openFastDayModal(cell.getAttribute('data-fast-iso'));
         });
 
         document.getElementById('btnCloseFastModal').addEventListener('click', function () {
@@ -3076,9 +3077,7 @@
           const prev = state.puasa.logs[modalFastISO];
 
           if (mode === 'clear') {
-            if (prev === 'done') {
-              state.puasa.qadhaDebt = (Number(state.puasa.qadhaDebt) || 0) + 1;
-            }
+            if (prev === 'done') state.puasa.qadhaDebt = (Number(state.puasa.qadhaDebt) || 0) + 1;
             delete state.puasa.logs[modalFastISO];
           } else {
             if (mode === 'done' && prev !== 'done') {
@@ -3107,7 +3106,84 @@
           renderPuasaTab();
         });
 
-        // Tab 4: Mandi Wajib
+        // Tab 4: Dzikir & Ngaji Harian
+        document.getElementById('btnSaveNgajiLog').addEventListener('click', function () {
+          const surah = document.getElementById('inputNgajiSurah').value.trim();
+          const fromV = Number(document.getElementById('inputNgajiFrom').value);
+          const toV = Number(document.getElementById('inputNgajiTo').value);
+
+          if (!surah || !fromV || !toV) {
+            showToast('Isi nama surat, dari ayat, dan sampai ayat dulu ya.');
+            return;
+          }
+
+          state.dzikir.ngajiLogs.push({
+            date: todayISO(),
+            surah: surah,
+            from: fromV,
+            to: toV
+          });
+          document.getElementById('inputNgajiFrom').value = '';
+          document.getElementById('inputNgajiTo').value = '';
+          safeSave(state);
+          renderDzikirTab();
+          showToast('Alhamdulillah, catatan ngaji tersimpan!');
+        });
+
+        document.getElementById('btnContinueLastNgaji').addEventListener('click', function () {
+          const logs = state.dzikir.ngajiLogs || [];
+          if (logs.length === 0) {
+            showToast('Belum ada catatan ngaji sebelumnya.');
+            return;
+          }
+          const last = logs[logs.length - 1];
+          document.getElementById('inputNgajiSurah').value = last.surah;
+          document.getElementById('inputNgajiFrom').value = Number(last.to) + 1;
+          document.getElementById('inputNgajiTo').focus();
+          showToast('Melanjutkan QS. ' + last.surah + ' dari ayat ' + (Number(last.to) + 1));
+        });
+
+        document.getElementById('ngajiHistoryList').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-del-ngaji]');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-del-ngaji'));
+          state.dzikir.ngajiLogs.splice(idx, 1);
+          safeSave(state);
+          renderDzikirTab();
+          showToast('Catatan ngaji dihapus.');
+        });
+
+        document.getElementById('qunutModeGroup').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-qunut]');
+          if (!btn) return;
+          state.dzikir.qunutMode = btn.getAttribute('data-qunut');
+          safeSave(state);
+          renderDzikirTab();
+        });
+
+        document.getElementById('btnCopyQunut').addEventListener('click', function () {
+          const q = QUNUT_DATA[state.dzikir.qunutMode || 'munfarid'];
+          copyToClipboard('Doa Qunut Subuh:\n' + q.arabic + '\n' + q.latin + '\n' + q.meaning, 'Doa Qunut disalin.');
+        });
+
+        document.getElementById('tasbihGrid').addEventListener('click', function (e) {
+          const card = e.target.closest('[data-tasbih]');
+          if (!card) return;
+          const k = card.getAttribute('data-tasbih');
+          const cur = state.dzikir.tasbih[k] || 0;
+          state.dzikir.tasbih[k] = cur >= 33 ? 33 : cur + 1;
+          safeSave(state);
+          renderDzikirTab();
+        });
+
+        document.getElementById('btnResetTasbih').addEventListener('click', function () {
+          state.dzikir.tasbih = { subhanallah: 0, alhamdulillah: 0, allahuakbar: 0 };
+          safeSave(state);
+          renderDzikirTab();
+          showToast('Hitungan tasbih di-reset ke 0.');
+        });
+
+        // Tab 5: Mandi Wajib
         document.getElementById('mandiChecklistContainer').addEventListener('click', function (e) {
           const item = e.target.closest('[data-mandi-idx]');
           if (!item) return;
@@ -3130,32 +3206,14 @@
         });
 
         document.getElementById('btnCopyMandiNiat').addEventListener('click', function () {
-          const txt = 'Nawaitul ghusla liraf\'i hadatsil haidhi lillaahi ta\'aalaa. (Aku niat mandi wajib untuk menghilangkan hadas besar haid karena Allah Ta\'ala.)';
-          const ta = document.createElement('textarea');
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('Niat mandi wajib disalin.');
+          copyToClipboard(
+            'Nawaitul ghusla liraf\'i hadatsil haidhi lillaahi ta\'aalaa. (Aku niat mandi wajib untuk menghilangkan hadas besar haid karena Allah Ta\'ala.)',
+            'Niat mandi wajib disalin.'
+          );
         });
 
-        // Tab 5: Profil
-        document.getElementById('btnSaveProfile').addEventListener('click', function () {
-          state.profile.webTitle = document.getElementById('inputWebTitle').value.trim() || 'MyCycle & Sholat';
-          state.profile.name = document.getElementById('inputProfName').value.trim() || 'Vica';
-          state.profile.age = Number(document.getElementById('inputProfAge').value) || 17;
-          state.profile.status = document.getElementById('inputProfStatus').value.trim() || 'Pelajar • Islam';
-          state.profile.city = document.getElementById('inputProfCity').value.trim() || 'Semarang';
-          state.profile.motto = document.getElementById('inputProfMotto').value.trim() || 'Istiqomah jaga ibadah & kesehatan';
-          safeSave(state);
-          renderAll();
-          showToast('Profil berhasil disimpan!');
-        });
-
-        document.getElementById('inputAvatarUpload').addEventListener('change', function (e) {
-          const file = e.target.files[0];
-          if (!file) return;
+        // Tab 6: Profil, Logo & Nama App Custom
+        function handleImageResize(file, callback) {
           const reader = new FileReader();
           reader.onload = function (ev) {
             const img = new Image();
@@ -3165,14 +3223,50 @@
               canvas.height = 128;
               const ctx = canvas.getContext('2d');
               ctx.drawImage(img, 0, 0, 128, 128);
-              state.profile.avatar = canvas.toDataURL('image/jpeg', 0.8);
-              safeSave(state);
-              renderHeader();
-              showToast('Foto profil diperbarui.');
+              callback(canvas.toDataURL('image/jpeg', 0.85));
             };
             img.src = ev.target.result;
           };
           reader.readAsDataURL(file);
+        }
+
+        document.getElementById('inputLogoUpload').addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          handleImageResize(file, function (dataUrl) {
+            state.profile.appLogo = dataUrl;
+            safeSave(state);
+            renderAll();
+            showToast('Logo aplikasi berhasil diganti!');
+          });
+        });
+
+        document.getElementById('btnResetAppLogo').addEventListener('click', function () {
+          state.profile.appLogo = '';
+          safeSave(state);
+          renderAll();
+          showToast('Logo aplikasi dikembalikan ke logo bawaan.');
+        });
+
+        document.getElementById('inputAvatarUpload').addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          handleImageResize(file, function (dataUrl) {
+            state.profile.avatar = dataUrl;
+            safeSave(state);
+            renderProfilTab();
+            showToast('Foto profil diperbarui.');
+          });
+        });
+
+        document.getElementById('btnSaveProfile').addEventListener('click', function () {
+          state.profile.webTitle = document.getElementById('inputWebTitle').value.trim() || 'MyCycle & Sholat';
+          state.profile.name = document.getElementById('inputProfName').value.trim() || 'Vica';
+          state.profile.age = Number(document.getElementById('inputProfAge').value) || 17;
+          state.profile.motto = document.getElementById('inputProfMotto').value.trim() || 'Istiqomah jaga ibadah & kesehatan';
+          safeSave(state);
+          renderAll();
+          showToast('Profil & tampilan disimpan!');
         });
 
         document.getElementById('btnExportData').addEventListener('click', function () {
@@ -3274,13 +3368,6 @@
         initApp();
       }
     })();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
