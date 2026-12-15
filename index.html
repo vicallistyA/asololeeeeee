@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <title>MyCycle &amp; Sholat</title>
+  <style>
+    :root {
+      --bg-body: #05080f;
+      --bg-app: #090d16;
+      --bg-card: #111827;
+      --bg-card-alt: #182236;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.16);
+      --rose-border: rgba(225, 29, 72, 0.48);
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(16, 185, 129, 0.48);
+
+      --violet: #8b5cf6;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --violet-border: rgba(139, 92, 246, 0.48);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-border: rgba(245, 158, 11, 0.48);
+
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
+      --cyan-border: rgba(6, 182, 212, 0.48);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-app);
+      min-height: 100vh;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 82px;
+    }
+
+    /* Animasi Kedip-Kedip Lucu (Pulse) */
+    @keyframes cutePulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes todayGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px #ffffff, 0 0 10px rgba(255, 255, 255, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 2px rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: cutePulse 1.35s infinite ease-in-out;
+    }
+
+    .pulse-emerald {
+      background-color: #34d399;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .pulse-rose {
+      background-color: #fb7185;
+      box-shadow: 0 0 8px #e11d48;
+    }
+
+    .pulse-amber {
+      background-color: #fbbf24;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+
+    .pulse-violet {
+      background-color: #a78bfa;
+      box-shadow: 0 0 8px #8b5cf6;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--rose), var(--violet));
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .header-titles {
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-subtitle {
+      font-size: 11px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .clock-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-suci {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-haid {
+      background: var(--rose-soft);
+      color: #fda4af;
+      border: 1px solid var(--rose-border);
+    }
+
+    .badge-violet {
+      background: var(--violet-soft);
+      color: #c4b5fd;
+      border: 1px solid var(--violet-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-cyan {
+      background: var(--cyan-soft);
+      color: #67e8f9;
+      border: 1px solid var(--cyan-border);
+    }
+
+    .badge-neutral {
+      background: var(--bg-card-alt);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
+
+    /* Banner Pengingat Sholat 30 Menit */
+    .urgent-banner {
+      margin: 12px 16px 0;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.94), rgba(109, 40, 217, 0.94));
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.25);
+    }
+
+    .urgent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .urgent-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(0, 0, 0, 0.32);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .urgent-timer {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffe4e6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .urgent-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .urgent-desc {
+      font-size: 12px;
+      color: #ffe4e6;
+      margin-bottom: 10px;
+    }
+
+    /* Main Content & Tabs */
+    .main-content {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .info-box {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alert-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fde68a;
+    }
+
+    .alert-rose {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #fecdd3;
+    }
+
+    .alert-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #a7f3d0;
+    }
+
+    /* Tombol Seragam & Presisi */
+    .btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-rose {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-rose-soft {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #fda4af;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #042f2e;
+      font-weight: 800;
+    }
+
+    .btn-emerald-soft {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    .btn-violet {
+      background: var(--violet);
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1c1917;
+      font-weight: 800;
+    }
+
+    .btn-amber-soft {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fcd34d;
+    }
+
+    .btn-neutral {
+      background: var(--bg-card-alt);
+      border-color: var(--border-light);
+      color: var(--text-main);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #090d16;
+      font-weight: 800;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Metrics Row */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .metric-val {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Calendar Controls & Grid */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cal-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cal-picker-trigger {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      height: 44px;
+      border-radius: 11px;
+      background: var(--bg-card-alt);
+      border: 1px solid transparent;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-family: inherit;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-cell.today {
+      animation: todayGlow 1.8s infinite ease-in-out;
+    }
+
+    /* Warna Fase Siklus */
+    .cal-cell.haid-logged {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    .cal-cell.haid-pred {
+      background: var(--rose-soft);
+      border: 1px dashed var(--rose-border);
+      color: #fda4af;
+    }
+
+    .cal-cell.folikuler {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #a7f3d0;
+    }
+
+    .cal-cell.ovulasi {
+      background: var(--violet-soft);
+      border-color: var(--violet-border);
+      color: #ddd6fe;
+    }
+
+    .cal-cell.pms {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fde68a;
+    }
+
+    /* Warna Kalender Puasa */
+    .cal-cell.fast-done {
+      background: var(--emerald);
+      color: #042f2e;
+      font-weight: 800;
+    }
+
+    .cal-cell.fast-plan {
+      background: var(--amber);
+      color: #1c1917;
+      font-weight: 800;
+    }
+
+    .cal-cell.fast-ramadhan {
+      background: var(--violet-soft);
+      border-color: var(--violet-border);
+      color: #ddd6fe;
+    }
+
+    .cal-cell.fast-sunnah {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: #67e8f9;
+    }
+
+    .cal-cell.fast-haram {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+    }
+
+    .cell-subtag {
+      font-size: 8px;
+      line-height: 1;
+      margin-top: 2px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Inputs & Forms */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--rose);
+    }
+
+    /* Baris Sholat Seragam & Presisi */
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prayer-row {
+      height: 64px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prayer-row.urgent {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .prayer-row.done {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .prayer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .prayer-name-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prayer-name {
+      font-size: 14px;
+      font-weight: 800;
+      width: 68px;
+    }
+
+    .prayer-time {
+      font-size: 14px;
+      font-weight: 800;
+      color: #c4b5fd;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prayer-status-txt {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .prayer-action-btn {
+      width: 96px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-card-alt);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width 0.25s ease;
+    }
+
+    /* Arabic Typography */
+    .arabic-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .arabic-text {
+      font-size: 20px;
+      line-height: 1.9;
+      text-align: right;
+      direction: rtl;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .latin-text {
+      font-size: 12px;
+      font-style: italic;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .meaning-text {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* Mandi Checklist */
+    .step-item {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .step-item.checked {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .step-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-item.checked .step-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #042f2e;
+    }
+
+    /* History Archive List */
+    .history-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(9, 13, 22, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      height: 46px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      font-family: inherit;
+    }
+
+    .nav-btn.active {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #fda4af;
+      font-weight: 800;
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 6px;
+      right: 11px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rose);
+      animation: cutePulse 1.3s infinite ease-in-out;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .year-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .year-stepper input {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .month-grid-3x4 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .chip-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .chip-btn {
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip-btn.selected {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #fda4af;
+    }
+
+    .chip-btn.selected-violet {
+      background: var(--violet-soft);
+      border-color: var(--violet-border);
+      color: #ddd6fe;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid var(--border-light);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 80;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <button type="button" class="avatar-btn" id="btnHeaderAvatar" title="Profil">
+          <span id="headerInitials">VC</span>
+          <img id="headerAvatarImg" class="hidden" alt="Foto" />
+        </button>
+        <div class="header-titles">
+          <h1 class="app-title" id="headerAppTitle">MyCycle &amp; Sholat</h1>
+          <p class="app-subtitle" id="headerSubtitle">Vica (17 th) • Semarang</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="clock-pill" id="headerClock">17:38:00 WIB</span>
+        <span class="badge badge-suci" id="headerStatusBadge">
+          <span class="pulse-dot pulse-emerald"></span>
+          <span id="headerStatusText">Suci</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- BANNER PENGINGAT SHOLAT TIAP 30 MENIT -->
+    <div class="urgent-banner hidden" id="urgentPrayerBanner">
+      <div class="urgent-top">
+        <span class="urgent-tag">
+          <span class="pulse-dot pulse-amber"></span>
+          <span>Pengingat Sholat</span>
+        </span>
+        <span class="urgent-timer" id="bannerRepeatTimer">Ulang dalam 30:00</span>
+      </div>
+      <div class="urgent-title" id="bannerPrayerTitle">Waktunya Sholat Dzuhur (11:45)</div>
+      <div class="urgent-desc" id="bannerPrayerDesc">Jangan lupa sholat ya! Pengingat bunyi tiap 30 menit sampai kamu pencet Sudah.</div>
+      <div class="btn-grid-2">
+        <button type="button" class="btn btn-white btn-sm" id="btnBannerConfirm">Sudah</button>
+        <button type="button" class="btn btn-neutral btn-sm" id="btnBannerToSholat">Lihat Jadwal</button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: KALENDER HAID & PREDIKSI 4 FASE                          -->
+      <!-- =============================================================== -->
+      <section class="tab-panel active" id="panel-kalender">
+
+        <!-- Pengingat Mandi Wajib -->
+        <div class="alert-box alert-amber hidden" id="mandiAlertBanner">
+          <div>
+            <strong>Waktunya Mandi Wajib:</strong>
+            <span id="mandiAlertText">Haid sudah mencapai durasi biasanya. Kalau darah sudah berhenti &amp; terlihat tanda suci, yuk segera mandi wajib.</span>
+          </div>
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-amber btn-sm" id="btnAlertToMandi">Tata Cara Mandi</button>
+            <button type="button" class="btn btn-emerald btn-sm" id="btnAlertDoneMandi">Sudah Mandi</button>
+          </div>
+        </div>
+
+        <!-- Status & Tombol Cepat -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="cycleStatusHeadline">Status Sekarang: Suci</div>
+              <div class="card-subtitle" id="cycleStatusSub">Kamu lagi suci, jadi sholat dan puasa jalan seperti biasa ya.</div>
+            </div>
+            <span class="badge badge-suci" id="cycleStatusPill">
+              <span class="pulse-dot pulse-emerald"></span>
+              <span id="cycleStatusPillText">Suci</span>
+            </span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Prediksi Haid</div>
+              <div class="metric-val" style="color:#fda4af" id="metricNextHaid">-</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Siklus Rata-rata</div>
+              <div class="metric-val" style="color:#c4b5fd" id="metricCycleLen">28 Hari</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Lama Haid</div>
+              <div class="metric-val" style="color:#67e8f9" id="metricPeriodDur">7 Hari</div>
+            </div>
+          </div>
+
+          <div id="cycleActionRow">
+            <button type="button" class="btn btn-rose btn-full" id="btnStartHaidToday">Mulai Haid Hari Ini</button>
+            <div class="btn-grid-2 hidden" id="activeHaidActions">
+              <button type="button" class="btn btn-emerald" id="btnFinishHaidToday">Selesai Haid (Suci)</button>
+              <button type="button" class="btn btn-amber-soft" id="btnQuickMandiTab">Panduan Mandi Wajib</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Fase Tubuh Saat Ini (Detail & Mudah Dibaca) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="pulse-dot pulse-violet" id="phasePulseDot"></span>
+              <span id="phaseCardTitle">Info Fase Kamu Sekarang</span>
+            </div>
+            <span class="badge badge-violet" id="phaseCardBadge">Siap Catat</span>
+          </div>
+          <p class="card-subtitle" id="phaseCardDesc">
+            Yuk isi tanggal haid bulan lalu di bawah atau tekan "Mulai Haid Hari Ini" pas lagi haid, biar aku bisa kasih tau kamu lagi di fase Folikuler, Ovulasi, atau PMS!
+          </p>
+          <div class="info-box" id="phaseCardTips">
+            Tips: Klik tanggal mana saja di kalender untuk lihat detail fase hari itu atau catat gejala tubuh.
+          </div>
+        </div>
+
+        <!-- Kalender Realtime dengan Picker Bulan-Tahun Tak Terbatas -->
+        <div class="card">
+          <div class="cal-nav">
+            <button type="button" class="cal-arrow" id="btnCyclePrevMonth" aria-label="Bulan Sebelumnya">&lt;</button>
+            <button type="button" class="cal-picker-trigger" id="btnOpenCyclePicker">
+              <span id="cycleMonthYearLabel">Desember 2026</span>
+              <span>▾</span>
+            </button>
+            <button type="button" class="btn btn-rose-soft btn-sm" id="btnCycleJumpToday">Hari Ini</button>
+            <button type="button" class="cal-arrow" id="btnCycleNextMonth" aria-label="Bulan Berikutnya">&gt;</button>
+          </div>
+
+          <div class="cal-weekdays">
+            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+          </div>
+
+          <div class="cal-grid" id="cycleCalendarGrid"></div>
+
+          <div class="legend-grid">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--rose)"></span><span>Haid Tercatat</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--rose-soft);border:1px dashed var(--rose)"></span><span>Prediksi Haid</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--emerald)"></span><span>Fase Folikuler</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--violet)"></span><span>Ovulasi / Subur</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span><span>Fase PMS</span></div>
+            <div class="legend-item"><span class="legend-dot" style="border:2px solid #fff"></span><span>Hari Ini (Kedip)</span></div>
+          </div>
+        </div>
+
+        <!-- Riwayat Haid Bulan-Bulan Lalu & Pengaturan Kebiasaan -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Catat Riwayat Haid Bulan Lalu</div>
+              <div class="card-subtitle">Isi tanggal haid sebelumnya biar prediksi ke depannya makin akurat.</div>
+            </div>
+            <span class="badge badge-neutral" id="historyCountBadge">0 Siklus</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="inputPastStart">Tanggal Mulai</label>
+              <input type="date" class="form-input" id="inputPastStart" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputPastEnd">Tanggal Selesai</label>
+              <input type="date" class="form-input" id="inputPastEnd" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-violet btn-full" id="btnSavePastRange">Simpan Riwayat Haid</button>
+
+          <div class="form-grid-2" style="padding-top:8px;border-top:1px solid var(--border)">
+            <div class="form-group">
+              <label class="form-label" for="inputUsualDur">Biasanya Haid (Hari)</label>
+              <input type="number" class="form-input" id="inputUsualDur" min="2" max="15" value="7" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputUsualCycle">Jarak Siklus (Hari)</label>
+              <input type="number" class="form-input" id="inputUsualCycle" min="20" max="45" value="28" />
+            </div>
+          </div>
+
+          <div id="pastHistoryList" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: SHOLAT (PENGINGAT REALTIME & ALARM 30 MENIT)             -->
+      <!-- =============================================================== -->
+      <section class="tab-panel" id="panel-sholat">
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="sholatCityTitle">Jadwal Sholat Semarang (WIB)</div>
+              <div class="card-subtitle" id="sholatDateSub">Selasa, 15 Desember 2026</div>
+            </div>
+            <span class="badge badge-violet" id="nextPrayerCountdownBadge">Next: Maghrib</span>
+          </div>
+
+          <p class="card-subtitle">
+            Kalau belum pencet tombol <strong>Sudah</strong>, pengingat bakal bunyi terus tiap 30 menit sampai masuk waktu sholat berikutnya.
+          </p>
+
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-amber-soft btn-sm" id="btnTestPrayerAlarm">Tes Pengingat (Dzuhur 11:45)</button>
+            <button type="button" class="btn btn-neutral btn-sm" id="btnUseGpsLocation">Lokasi GPS Sekarang</button>
+          </div>
+        </div>
+
+        <!-- Info Jeda saat Haid -->
+        <div class="alert-box alert-rose hidden" id="sholatHaidNotice">
+          <strong>Lagi Haid — Sholat wajib libur dan nggak perlu di-qadha.</strong>
+          <span>Pengingat sholat otomatis dijeda sampai kamu kembali suci.</span>
+        </div>
+
+        <!-- Daftar 5 Waktu Sholat Seragam -->
+        <div class="prayer-list" id="prayerChecklistContainer"></div>
+
+        <!-- Pengaturan Kota -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Atur Lokasi &amp; Koreksi Waktu</div>
+            <button type="button" class="btn btn-neutral btn-sm" id="btnResetPrayerTimes">Reset Semarang</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="selectSholatCity">Kota</label>
+              <select class="form-select" id="selectSholatCity">
+                <option value="semarang">Semarang (WIB)</option>
+                <option value="jakarta">Jakarta (WIB)</option>
+                <option value="bandung">Bandung (WIB)</option>
+                <option value="yogyakarta">Yogyakarta (WIB)</option>
+                <option value="surabaya">Surabaya (WIB)</option>
+                <option value="solo">Surakarta (WIB)</option>
+                <option value="gps">Koordinat GPS</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputTimeOffset">Koreksi Menit (+/-)</label>
+              <input type="number" class="form-input" id="inputTimeOffset" min="-15" max="15" value="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: PUASA & QADHA TRACKER                                    -->
+      <!-- =============================================================== -->
+      <section class="tab-panel" id="panel-puasa">
+
+        <!-- Penghitung Hutang Puasa (Qadha) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Hutang Puasa (Qadha)</div>
+              <div class="card-subtitle" id="qadhaSummaryText">Sisa 8 hari hutang puasa yang perlu diganti</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button type="button" class="cal-arrow" id="btnQadhaMinus">-</button>
+              <span style="min-width:28px;text-align:center;font-weight:800;font-size:15px" id="qadhaTotalDisplay">8</span>
+              <button type="button" class="cal-arrow" id="btnQadhaPlus">+</button>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="qadhaProgressBar" style="width:0%"></div>
+          </div>
+
+          <div class="alert-box alert-emerald hidden" id="qadhaLunasBanner">
+            <strong>Alhamdulillah, Hutang Puasa Lunas!</strong>
+            <span>Semua ganti puasa Ramadhan kamu sudah selesai.</span>
+          </div>
+
+          <p class="card-subtitle">Kalau kamu catat haid pas bulan Ramadhan, hutang puasa otomatis bertambah +1 hari.</p>
+
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-amber" id="btnPlanTomorrowQadha">Jadwalkan Puasa Besok</button>
+            <button type="button" class="btn btn-emerald" id="btnCompleteTodayQadha">Selesai Puasa Hari Ini</button>
+          </div>
+        </div>
+
+        <!-- Niat Puasa Qadha, Sunnah & Doa Buka -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Niat Puasa &amp; Doa Buka</div>
+            <button type="button" class="btn btn-neutral btn-sm" id="btnCopyNiat">Salin Teks</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px" id="niatTabButtons">
+            <button type="button" class="chip-btn selected" data-niat="qadha">Niat Qadha</button>
+            <button type="button" class="chip-btn" data-niat="sunnah">Niat Sunnah</button>
+            <button type="button" class="chip-btn" data-niat="ramadhan">Ramadhan</button>
+            <button type="button" class="chip-btn" data-niat="buka">Doa Buka</button>
+          </div>
+
+          <div class="arabic-box">
+            <div style="font-size:12px;font-weight:800;color:#fcd34d" id="niatTitleText">Niat Puasa Qadha (Ganti Puasa Ramadhan)</div>
+            <div class="arabic-text" id="niatArabicText">نَوَيْتُ صَوْمَ غَدٍ عَنْ قَضَاءِ فَرْضِ شَهْرِ رَمَضَانَ لِلّٰهِ تَعَالَى</div>
+            <div class="latin-text" id="niatLatinText">"Nawaitu shauma ghadin 'an qadha'i fardhi syahri Ramadhana lillahi ta'ala."</div>
+            <div class="meaning-text" id="niatMeaningText">Artinya: "Aku berniat untuk mengqadha puasa bulan Ramadhan esok hari karena Allah Ta'ala."</div>
+          </div>
+        </div>
+
+        <!-- Kalender Puasa Interaktif (Dengan Label Tiap Tanggal!) -->
+        <div class="card">
+          <div class="cal-nav">
+            <button type="button" class="cal-arrow" id="btnFastPrevMonth">&lt;</button>
+            <button type="button" class="cal-picker-trigger" id="btnOpenFastPicker">
+              <span id="fastMonthYearLabel">Desember 2026</span>
+              <span>▾</span>
+            </button>
+            <button type="button" class="btn btn-emerald-soft btn-sm" id="btnFastJumpToday">Hari Ini</button>
+            <button type="button" class="cal-arrow" id="btnFastNextMonth">&gt;</button>
+          </div>
+
+          <div class="card-header">
+            <span class="badge badge-amber" id="fastHijriLabel">Rajab 1448 H</span>
+            <button type="button" class="btn btn-neutral btn-sm" id="btnJumpRamadhan2027">Ke Ramadhan 2027</button>
+          </div>
+
+          <div class="cal-weekdays">
+            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+          </div>
+
+          <div class="cal-grid" id="fastCalendarGrid"></div>
+
+          <div class="info-box" id="fastSelectedDayPreview">
+            Klik tanggal mana saja di kalender untuk cek jadwal puasa di tanggal itu (Senin-Kamis, Ayyamul Bidh, Ramadhan, atau atur jadwal Qadha).
+          </div>
+
+          <div class="legend-grid">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--emerald)"></span><span>Selesai Puasa</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span><span>Rencana Qadha</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--violet)"></span><span>Puasa Ramadhan</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span><span>Sunnah (Sen-Kam / Bidh)</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--rose)"></span><span>Halangan Haid</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:#ef4444"></span><span>Hari Haram Puasa</span></div>
+          </div>
+        </div>
+
+        <!-- Perkiraan Ramadhan Tahun Depan (Up-to-Date Sidang Isbat) -->
+        <div class="card">
+          <div class="card-title">Atur Perkiraan 1 Ramadhan Tahun Depan (2027)</div>
+          <p class="card-subtitle">Bisa kamu ubah kapan saja setelah pengumuman resmi Sidang Isbat tahun depan.</p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="inputRamadhan2027">1 Ramadhan 1448 H</label>
+              <input type="date" class="form-input" id="inputRamadhan2027" value="2027-02-08" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="selectRamadhanLen">Jumlah Hari</label>
+              <select class="form-select" id="selectRamadhanLen">
+                <option value="29">29 Hari</option>
+                <option value="30" selected>30 Hari</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 4: PANDUAN MANDI WAJIB                                      -->
+      <!-- =============================================================== -->
+      <section class="tab-panel" id="panel-mandi">
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Status Bersuci</div>
+              <div class="card-subtitle" id="mandiStatusDesc">Saat ini kamu dalam keadaan Suci.</div>
+            </div>
+            <span class="badge badge-suci" id="mandiStatusPill">Suci</span>
+          </div>
+          <button type="button" class="btn btn-emerald btn-full" id="btnResetMandiDone">Tandai Sudah Mandi Wajib</button>
+        </div>
+
+        <!-- Niat Mandi Wajib -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Niat Mandi Wajib Setelah Haid</div>
+            <button type="button" class="btn btn-neutral btn-sm" id="btnCopyMandiNiat">Salin Niat</button>
+          </div>
+          <div class="arabic-box">
+            <div class="arabic-text">نَوَيْتُ الْغُسْلَ لِرَفْعِ حَدَثِ الْحَيْضِ لِلّٰهِ تَعَالَى</div>
+            <div class="latin-text">"Nawaitul ghusla liraf'i hadatsil haidhi lillaahi ta'aalaa."</div>
+            <div class="meaning-text">Artinya: "Aku niat mandi wajib untuk menghilangkan hadas besar haid karena Allah Ta'ala."</div>
+          </div>
+        </div>
+
+        <!-- 7 Langkah Mandi Wajib -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">7 Langkah Mandi Wajib Sesuai Syariat</div>
+            <span class="badge badge-suci" id="mandiStepCounter">0 / 7</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px" id="mandiChecklistContainer"></div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 5: PROFIL & PENGATURAN                                      -->
+      <!-- =============================================================== -->
+      <section class="tab-panel" id="panel-profil">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Profil Pribadi</div>
+            <label for="inputAvatarUpload" class="btn btn-neutral btn-sm" style="cursor:pointer">Ganti Foto</label>
+            <input type="file" id="inputAvatarUpload" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputWebTitle">Nama Aplikasi</label>
+            <input type="text" class="form-input" id="inputWebTitle" value="MyCycle & Sholat" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="inputProfName">Nama Panggilan</label>
+              <input type="text" class="form-input" id="inputProfName" value="Vica" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputProfAge">Umur</label>
+              <input type="number" class="form-input" id="inputProfAge" value="17" min="10" max="120" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="inputProfStatus">Status / Sekolah</label>
+              <input type="text" class="form-input" id="inputProfStatus" value="Pelajar • Islam" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputProfCity">Kota Domisili</label>
+              <input type="text" class="form-input" id="inputProfCity" value="Semarang" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputProfMotto">Motto / Catatan</label>
+            <input type="text" class="form-input" id="inputProfMotto" value="Istiqomah jaga ibadah & kesehatan" />
+          </div>
+
+          <button type="button" class="btn btn-rose btn-full" id="btnSaveProfile">Simpan Profil</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Simpan &amp; Pulihkan Data Jangka Panjang</div>
+          <p class="card-subtitle">Unduh file backup JSON kapan saja supaya riwayat siklus dan puasamu aman selamanya.</p>
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-neutral" id="btnExportData">Export JSON</button>
+            <label for="inputImportData" class="btn btn-neutral" style="cursor:pointer">Import JSON</label>
+            <input type="file" id="inputImportData" accept=".json" class="hidden" />
+          </div>
+          <button type="button" class="btn btn-rose-soft btn-full" id="btnResetAll">Reset Semua Data ke Awal</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION (5 TOMBOL SERAGAM) -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="kalender">
+        <span>Kalender</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="sholat">
+        <span>Sholat</span>
+        <span class="nav-dot hidden" id="navDotSholat"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="puasa">
+        <span>Puasa</span>
+        <span class="nav-dot hidden" id="navDotPuasa" style="background:var(--amber)"></span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="mandi">
+        <span>Mandi Wajib</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="profil">
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    <!-- MODAL 1: PICKER BULAN & TAHUN TAK TERBATAS -->
+    <div class="modal-backdrop" id="modalMonthYear">
+      <div class="modal-box">
+        <div class="card-header">
+          <div class="card-title">Pilih Bulan &amp; Tahun</div>
+          <button type="button" class="btn btn-neutral btn-sm" id="btnClosePickerModal">Tutup</button>
+        </div>
+
+        <div class="year-stepper">
+          <button type="button" class="cal-arrow" id="btnPickerYearDec">-</button>
+          <input type="number" class="form-input" id="inputPickerYear" min="1" max="9999" value="2026" />
+          <button type="button" class="cal-arrow" id="btnPickerYearInc">+</button>
+        </div>
+
+        <div class="month-grid-3x4" id="pickerMonthGrid"></div>
+
+        <button type="button" class="btn btn-rose-soft btn-full" id="btnPickerThisMonth">Kembali ke Bulan Ini</button>
+      </div>
+    </div>
+
+    <!-- MODAL 2: DETAIL TANGGAL KALENDER HAID -->
+    <div class="modal-backdrop" id="modalCycleDay">
+      <div class="modal-box">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="dayModalTitle">15 Desember 2026</div>
+            <div class="card-subtitle" id="dayModalPhaseSub">Status: Suci</div>
+          </div>
+          <button type="button" class="btn btn-neutral btn-sm" id="btnCloseDayModal">Tutup</button>
+        </div>
+
+        <div class="info-box" id="dayModalPhaseDetail">
+          Keterangan fase siklus pada tanggal ini.
+        </div>
+
+        <button type="button" class="btn btn-rose btn-full" id="btnModalToggleHaid">Tandai Haid di Tanggal Ini</button>
+
+        <div class="form-group">
+          <label class="form-label">Banyaknya Darah (Flow)</label>
+          <div class="chip-group" id="modalFlowGroup">
+            <button type="button" class="chip-btn" data-flow="Sedikit">Sedikit</button>
+            <button type="button" class="chip-btn" data-flow="Sedang">Sedang</button>
+            <button type="button" class="chip-btn" data-flow="Banyak">Banyak</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Gejala Tubuh &amp; Mood</label>
+          <div class="chip-group" id="modalSymptomGroup">
+            <button type="button" class="chip-btn" data-sym="Kram">Kram</button>
+            <button type="button" class="chip-btn" data-sym="Mood Swing">Mood Swing</button>
+            <button type="button" class="chip-btn" data-sym="Lelah">Lelah</button>
+            <button type="button" class="chip-btn" data-sym="Nyeri Punggung">Nyeri Punggung</button>
+            <button type="button" class="chip-btn" data-sym="Jerawat">Jerawat</button>
+            <button type="button" class="chip-btn" data-sym="Fit">Fit</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-emerald btn-full" id="btnSaveDayDetails">Simpan Catatan</button>
+      </div>
+    </div>
+
+    <!-- MODAL 3: DETAIL TANGGAL KALENDER PUASA -->
+    <div class="modal-backdrop" id="modalFastDay">
+      <div class="modal-box">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="fastModalTitle">15 Desember 2026</div>
+            <div class="card-subtitle" id="fastModalHijriSub">Hijriah</div>
+          </div>
+          <button type="button" class="btn btn-neutral btn-sm" id="btnCloseFastModal">Tutup</button>
+        </div>
+
+        <div class="info-box" id="fastModalInfoBox">
+          Info jenis puasa pada tanggal ini.
+        </div>
+
+        <div class="alert-box alert-rose hidden" id="fastModalHaidWarn">
+          <strong>Lagi Haid — Tidak boleh puasa pada tanggal ini.</strong>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px" id="fastModalActions">
+          <button type="button" class="btn btn-amber btn-full" data-fset="planned">Jadwalkan Puasa Qadha</button>
+          <button type="button" class="btn btn-emerald btn-full" data-fset="done">Tandai Selesai Puasa (-1 Hutang)</button>
+          <button type="button" class="btn btn-neutral btn-full" data-fset="sunnah">Tandai Puasa Sunnah</button>
+          <button type="button" class="btn btn-rose-soft btn-full" data-fset="clear">Hapus Status Puasa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toastBox"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mycycle_sholat_v4_indo';
+      let memoryFallbackStorage = null;
+
+      const MONTHS = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+      const CITY_PRESETS = {
+        semarang: { label: 'Semarang (WIB)', city: 'Semarang', lat: -6.9667, lng: 110.4167, tz: 7 },
+        jakarta: { label: 'Jakarta (WIB)', city: 'Jakarta', lat: -6.2088, lng: 106.8456, tz: 7 },
+        bandung: { label: 'Bandung (WIB)', city: 'Bandung', lat: -6.9175, lng: 107.6191, tz: 7 },
+        yogyakarta: { label: 'Yogyakarta (WIB)', city: 'Yogyakarta', lat: -7.7956, lng: 110.3695, tz: 7 },
+        surabaya: { label: 'Surabaya (WIB)', city: 'Surabaya', lat: -7.2575, lng: 112.7521, tz: 7 },
+        solo: { label: 'Surakarta (WIB)', city: 'Surakarta', lat: -7.5755, lng: 110.8243, tz: 7 }
+      };
+
+      const NIAT_DATA = {
+        qadha: {
+          title: 'Niat Puasa Qadha (Ganti Puasa Ramadhan)',
+          arabic: 'نَوَيْتُ صَوْمَ غَدٍ عَنْ قَضَاءِ فَرْضِ شَهْرِ رَمَضَانَ لِلّٰهِ تَعَالَى',
+          latin: '"Nawaitu shauma ghadin \'an qadha\'i fardhi syahri Ramadhana lillahi ta\'ala."',
+          meaning: 'Artinya: "Aku berniat untuk mengqadha puasa bulan Ramadhan esok hari karena Allah Ta\'ala."'
+        },
+        sunnah: {
+          title: 'Niat Puasa Sunnah (Senin / Kamis / Ayyamul Bidh)',
+          arabic: 'نَوَيْتُ صَوْمَ غَدٍ سُنَّةً لِلّٰهِ تَعَالَى',
+          latin: '"Nawaitu shauma ghadin sunnatan lillahi ta\'ala."',
+          meaning: 'Artinya: "Aku berniat puasa sunnah esok hari karena Allah Ta\'ala."'
+        },
+        ramadhan: {
+          title: 'Niat Puasa Wajib Ramadhan',
+          arabic: 'نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلّٰهِ تَعَالَى',
+          latin: '"Nawaitu shauma ghadin \'an adaa\'i fardhi syahri Ramadhana haadzihis sanati lillahi ta\'ala."',
+          meaning: 'Artinya: "Aku berniat berpuasa esok hari untuk menunaikan kewajiban puasa bulan Ramadhan tahun ini karena Allah Ta\'ala."'
+        },
+        buka: {
+          title: 'Doa Berbuka Puasa (Shahih)',
+          arabic: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ',
+          latin: '"Dzahabazh zhama\'u wabtallatil \'uruuqu, wa tsabatal ajru in syaa Allah."',
+          meaning: 'Artinya: "Telah hilang rasa haus, telah basah urat-urat, dan telah tetap pahala, insya Allah."'
+        }
+      };
+
+      const MANDI_STEPS = [
+        { title: '1. Membaca niat dalam hati bersamaan basuhan air pertama', desc: 'Niat menghilangkan hadas besar haid karena Allah Ta\'ala.' },
+        { title: '2. Mencuci kedua telapak tangan 3 kali', desc: 'Basuh kedua telapak tangan sampai pergelangan sebelum menyentuh air.' },
+        { title: '3. Membersihkan area kemaluan dengan tangan kiri', desc: 'Bersihkan sisa darah hingga benar-benar bersih, lalu cuci tangan dengan sabun.' },
+        { title: '4. Berwudhu sempurna seperti wudhu hendak sholat', desc: 'Lakukan gerakan wudhu berurutan dari berkumur sampai membasuh kedua kaki.' },
+        { title: '5. Menyela-nyela pangkal rambut dengan jari basah', desc: 'Masukkan jari basah ke sela rambut sampai air menyentuh kulit kepala.' },
+        { title: '6. Menyiram kepala 3 kali hingga merata', desc: 'Guyur kepala sebanyak 3 kali sampai seluruh rambut basah merata.' },
+        { title: '7. Mengguyur seluruh tubuh dari ujung rambut ke kaki (kanan lalu kiri)', desc: 'Pastikan lipatan kulit (telinga, ketiak, pusar, sela jari) terkena air.' }
+      ];
+
+      function safeSave(dataObj) {
+        const serialized = JSON.stringify(dataObj);
+        memoryFallbackStorage = serialized;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        } catch (e) {}
+      }
+
+      function safeLoad() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        if (memoryFallbackStorage) {
+          try {
+            return JSON.parse(memoryFallbackStorage);
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function toISO(d) {
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      function fromISO(iso) {
+        const parts = iso.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function todayISO() {
+        return toISO(new Date());
+      }
+
+      function addDays(iso, delta) {
+        const d = fromISO(iso);
+        d.setDate(d.getDate() + delta);
+        return toISO(d);
+      }
+
+      function diffDays(startISO, endISO) {
+        const ms = fromISO(endISO).getTime() - fromISO(startISO).getTime();
+        return Math.round(ms / 86400000);
+      }
+
+      function formatIndo(iso, includeDay) {
+        const d = fromISO(iso);
+        const str = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+        return includeDay ? DAYS[d.getDay()] + ', ' + str : str;
+      }
+
+      function getDefaultState() {
+        return {
+          profile: {
+            webTitle: 'MyCycle & Sholat',
+            name: 'Vica',
+            age: 17,
+            status: 'Pelajar • Islam',
+            city: 'Semarang',
+            motto: 'Istiqomah jaga ibadah & kesehatan',
+            avatar: ''
+          },
+          cycle: {
+            usualDuration: 7,
+            usualCycleLen: 28,
+            periodDates: [], // Default Suci!
+            dayLogs: {},
+            mandiNeeded: false,
+            mandiStepsChecked: []
+          },
+          sholat: {
+            cityKey: 'semarang',
+            gpsCoords: null,
+            offsetMins: 0,
+            confirmed: {},
+            lastRemindedAt: {},
+            testPrayerKey: null
+          },
+          puasa: {
+            qadhaDebt: 8,
+            ramadhan2027Start: '2027-02-08',
+            ramadhanDays: 30,
+            logs: {}
+          }
+        };
+      }
+
+      let state = (function () {
+        const loaded = safeLoad();
+        const def = getDefaultState();
+        if (!loaded) return def;
+        return {
+          profile: Object.assign({}, def.profile, loaded.profile || {}),
+          cycle: Object.assign({}, def.cycle, loaded.cycle || {}),
+          sholat: Object.assign({}, def.sholat, loaded.sholat || {}),
+          puasa: Object.assign({}, def.puasa, loaded.puasa || {})
+        };
+      })();
+
+      let cycleYear = new Date().getFullYear();
+      let cycleMonth = new Date().getMonth();
+      let fastYear = new Date().getFullYear();
+      let fastMonth = new Date().getMonth();
+      let pickerTarget = 'cycle';
+      let modalCycleISO = todayISO();
+      let modalDraftFlow = '';
+      let modalDraftSymptoms = [];
+      let modalFastISO = todayISO();
+      let activeNiatKey = 'qadha';
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2800);
+      }
+
+      // =====================================================================
+      // LOGIKA SIKLUS & 4 FASE
+      // =====================================================================
+      function getEpisodes() {
+        const sorted = Array.from(new Set(state.cycle.periodDates)).sort();
+        if (sorted.length === 0) return [];
+        const episodes = [];
+        let cur = { start: sorted[0], end: sorted[0] };
+        for (let i = 1; i < sorted.length; i++) {
+          if (diffDays(cur.end, sorted[i]) <= 2) {
+            cur.end = sorted[i];
+          } else {
+            episodes.push(cur);
+            cur = { start: sorted[i], end: sorted[i] };
+          }
+        }
+        episodes.push(cur);
+        return episodes;
+      }
+
+      function getCycleStats() {
+        const episodes = getEpisodes();
+        const usualDur = Number(state.cycle.usualDuration) || 7;
+        const usualLen = Number(state.cycle.usualCycleLen) || 28;
+
+        let avgDur = usualDur;
+        if (episodes.length > 0) {
+          const sumDur = episodes.reduce(function (acc, ep) {
+            return acc + (diffDays(ep.start, ep.end) + 1);
+          }, 0);
+          avgDur = Math.max(2, Math.min(15, Math.round(sumDur / episodes.length)));
+        }
+
+        let avgLen = usualLen;
+        if (episodes.length >= 2) {
+          const gaps = [];
+          for (let i = 1; i < episodes.length; i++) {
+            const g = diffDays(episodes[i - 1].start, episodes[i].start);
+            if (g >= 18 && g <= 55) gaps.push(g);
+          }
+          if (gaps.length > 0) {
+            avgLen = Math.round(gaps.reduce(function (a, b) { return a + b; }, 0) / gaps.length);
+          }
+        }
+
+        return { episodes: episodes, avgDur: avgDur, avgLen: avgLen };
+      }
+
+      function evaluateCycleDate(iso) {
+        const stats = getCycleStats();
+        const isLoggedHaid = state.cycle.periodDates.indexOf(iso) !== -1;
+
+        if (stats.episodes.length === 0) {
+          return {
+            hasHistory: false,
+            isLoggedHaid: false,
+            isPredHaid: false,
+            phase: 'suci',
+            badge: 'Siap Catat',
+            pulseClass: 'pulse-emerald',
+            title: 'Info Fase Kamu Sekarang',
+            desc: 'Yuk isi tanggal haid bulan lalu di bawah atau tekan "Mulai Haid Hari Ini" pas lagi haid, biar aku bisa kasih tau kamu lagi di fase Folikuler, Ovulasi, atau PMS!',
+            tips: 'Tips: Klik tanggal mana saja di kalender untuk catat aliran darah atau gejala tubuh.',
+            cycleDay: null,
+            daysToNext: null
+          };
+        }
+
+        let anchor = null;
+        for (let i = stats.episodes.length - 1; i >= 0; i--) {
+          if (stats.episodes[i].start <= iso) {
+            anchor = stats.episodes[i];
+            break;
+          }
+        }
+        if (!anchor) anchor = stats.episodes[0];
+
+        const rawDiff = diffDays(anchor.start, iso);
+        const cycleDay = rawDiff >= 0
+          ? (rawDiff % stats.avgLen) + 1
+          : (((rawDiff % stats.avgLen) + stats.avgLen) % stats.avgLen) + 1;
+
+        const daysToNext = rawDiff >= 0
+          ? stats.avgLen - (rawDiff % stats.avgLen)
+          : Math.abs(rawDiff);
+
+        const ovulDay = Math.max(stats.avgDur + 2, stats.avgLen - 14);
+        const fertileStart = ovulDay - 3;
+        const fertileEnd = ovulDay + 1;
+        const isPredHaid = !isLoggedHaid && rawDiff >= stats.avgLen && cycleDay <= stats.avgDur;
+
+        if (isLoggedHaid || isPredHaid) {
+          return {
+            hasHistory: true,
+            isLoggedHaid: isLoggedHaid,
+            isPredHaid: isPredHaid,
+            phase: 'haid',
+            badge: isLoggedHaid ? 'Haid Hari ke-' + cycleDay : 'Prediksi Haid',
+            pulseClass: 'pulse-rose',
+            title: isLoggedHaid ? 'Fase Menstruasi (Hari ke-' + cycleDay + ')' : 'Prediksi Fase Menstruasi',
+            desc: 'Dinding rahim lagi meluruh. Hormon estrogen & progesteron berada di titik rendah sehingga tubuh lebih butuh istirahat. Sholat & puasa diliburkan otomatis.',
+            tips: 'Tips: Kompres hangat di perut kalau kram, minum air putih hangat, dan ganti pembalut tiap 4 jam.',
+            cycleDay: cycleDay,
+            daysToNext: daysToNext
+          };
+        }
+
+        if (cycleDay >= fertileStart && cycleDay <= fertileEnd) {
+          return {
+            hasHistory: true,
+            isLoggedHaid: false,
+            isPredHaid: false,
+            phase: 'ovulasi',
+            badge: 'Ovulasi / Subur',
+            pulseClass: 'pulse-violet',
+            title: 'Fase Ovulasi (Hari Siklus ke-' + cycleDay + ')',
+            desc: 'Hormon estrogen lagi di puncak! Energi tubuh, fokus belajar di sekolah, dan rasa percaya diri biasanya lagi bagus-bagusnya.',
+            tips: 'Tips: Cocok banget buat olahraga ringan, ngerjain tugas berat, dan puasa sunnah atau ganti puasa Qadha.',
+            cycleDay: cycleDay,
+            daysToNext: daysToNext
+          };
+        }
+
+        if (cycleDay > fertileEnd) {
+          return {
+            hasHistory: true,
+            isLoggedHaid: false,
+            isPredHaid: false,
+            phase: 'pms',
+            badge: 'Luteal / PMS',
+            pulseClass: 'pulse-amber',
+            title: 'Fase Luteal / PMS (Hari Siklus ke-' + cycleDay + ')',
+            desc: 'Hormon progesteron naik lalu turun menjelang haid berikutnya (' + daysToNext + ' hari lagi). Wajar kalau mood agak sensitif, gampang capek, atau muncul jerawat.',
+            tips: 'Tips: Kurangi makanan terlalu asin/manis berlebih, tidur cukup, dan siapkan pembalut di tas sekolah.',
+            cycleDay: cycleDay,
+            daysToNext: daysToNext
+          };
+        }
+
+        return {
+          hasHistory: true,
+          isLoggedHaid: false,
+          isPredHaid: false,
+          phase: 'folikuler',
+          badge: 'Fase Folikuler',
+          pulseClass: 'pulse-emerald',
+          title: 'Fase Folikuler / Suci (Hari Siklus ke-' + cycleDay + ')',
+          desc: 'Tubuh baru selesai masa haid dan hormon estrogen mulai naik kembali. Stamina pelan-pelan pulih, pikiran terasa lebih segar dan mood stabil.',
+          tips: 'Tips: Waktu yang pas buat mulai mencicil hutang puasa Qadha selagi kondisi tubuh fit!',
+          cycleDay: cycleDay,
+          daysToNext: daysToNext
+        };
+      }
+
+      function checkMandiWajibStatus() {
+        const today = todayISO();
+        const isTodayHaid = state.cycle.periodDates.indexOf(today) !== -1;
+        const stats = getCycleStats();
+        const usualDur = Number(state.cycle.usualDuration) || 7;
+        const latestEp = stats.episodes.length > 0 ? stats.episodes[stats.episodes.length - 1] : null;
+
+        let showReminder = false;
+        let message = '';
+
+        if (latestEp) {
+          const activeDays = diffDays(latestEp.start, today) + 1;
+          if (isTodayHaid && activeDays >= usualDur) {
+            showReminder = true;
+            message = 'Haid sudah jalan ' + activeDays + ' hari (mencapai/lewat kebiasaan ' + usualDur + ' hari). Kalau darah sudah berhenti & terlihat tanda suci, yuk segera mandi wajib.';
+          } else if (state.cycle.mandiNeeded && !isTodayHaid) {
+            showReminder = true;
+            message = 'Haid sudah selesai. Jangan lupa mandi wajib dulu sebelum sholat ya.';
+          }
+        }
+
+        return { isTodayHaid: isTodayHaid, showReminder: showReminder, message: message };
+      }
+
+      // =====================================================================
+      // JADWAL SHOLAT REALTIME SEMARANG & PENGINGAT 30 MENIT
+      // =====================================================================
+      function getPrayerScheduleForToday() {
+        const now = new Date();
+        const preset = CITY_PRESETS[state.sholat.cityKey] || state.sholat.gpsCoords || CITY_PRESETS.semarang;
+        const offset = Number(state.sholat.offsetMins) || 0;
+
+        const startYear = new Date(now.getFullYear(), 0, 0);
+        const dayOfYear = Math.floor((now - startYear) / 86400000);
+        const latRad = (preset.lat * Math.PI) / 180;
+        const decl = 0.4095 * Math.sin(0.016906 * (dayOfYear - 80.086));
+        const eqTime = -0.171 * Math.sin(0.0337 * dayOfYear + 0.465) - 0.1299 * Math.sin(0.01787 * dayOfYear - 0.168);
+        const solarNoon = 12 + preset.tz - preset.lng / 15 - eqTime;
+
+        function hourAngle(altDeg) {
+          const altRad = (altDeg * Math.PI) / 180;
+          const cosH = (Math.sin(altRad) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
+          if (cosH < -1 || cosH > 1) return 6;
+          return (Math.acos(cosH) * 180) / Math.PI / 15;
+        }
+
+        const subuhMins = Math.round((solarNoon - hourAngle(-20) + 0.03) * 60) + offset;
+        const dzuhurMins = Math.round((solarNoon + 0.05) * 60) + offset;
+        const asharAlt = (Math.atan(1 / (1 + Math.tan(Math.abs(latRad - decl)))) * 180) / Math.PI;
+        const asharMins = Math.round((solarNoon + hourAngle(asharAlt) + 0.03) * 60) + offset;
+        const maghribMins = Math.round((solarNoon + hourAngle(-0.833) + 0.04) * 60) + offset;
+        const isyaMins = Math.round((solarNoon + hourAngle(-18) + 0.04) * 60) + offset;
+
+        function fmtMins(m) {
+          const w = ((m % 1440) + 1440) % 1440;
+          return pad2(Math.floor(w / 60)) + ':' + pad2(w % 60);
+        }
+
+        const list = [
+          { key: 'subuh', name: 'Subuh', mins: subuhMins, time: fmtMins(subuhMins) },
+          { key: 'dzuhur', name: 'Dzuhur', mins: dzuhurMins, time: fmtMins(dzuhurMins) },
+          { key: 'ashar', name: 'Ashar', mins: asharMins, time: fmtMins(asharMins) },
+          { key: 'maghrib', name: 'Maghrib', mins: maghribMins, time: fmtMins(maghribMins) },
+          { key: 'isya', name: 'Isya', mins: isyaMins, time: fmtMins(isyaMins) }
+        ];
+
+        return { label: preset.label, list: list };
+      }
+
+      function playAlarmChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.75);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.8);
+        } catch (e) {}
+      }
+
+      function triggerBrowserNotification(title, body) {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification(title, { body: body });
+          } catch (e) {}
+        }
+      }
+
+      function evaluatePrayerState() {
+        const now = new Date();
+        const today = todayISO();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        const sched = getPrayerScheduleForToday();
+        const isHaid = state.cycle.periodDates.indexOf(today) !== -1;
+
+        if (!state.sholat.confirmed[today]) {
+          state.sholat.confirmed[today] = {};
+        }
+        const confirmedToday = state.sholat.confirmed[today];
+
+        let currentWindowPrayer = null;
+        let nextPrayer = sched.list[0];
+
+        for (let i = 0; i < sched.list.length; i++) {
+          if (nowMins >= sched.list[i].mins) {
+            currentWindowPrayer = sched.list[i];
+          }
+          if (nowMins < sched.list[i].mins) {
+            nextPrayer = sched.list[i];
+            break;
+          }
+        }
+
+        if (state.sholat.testPrayerKey) {
+          const found = sched.list.find(function (p) { return p.key === state.sholat.testPrayerKey; });
+          if (found) currentWindowPrayer = found;
+        }
+
+        let urgentPrayer = null;
+        let repeatSecsLeft = 0;
+        const INTERVAL_MS = 30 * 60 * 1000;
+
+        if (!isHaid && currentWindowPrayer && !confirmedToday[currentWindowPrayer.key]) {
+          urgentPrayer = currentWindowPrayer;
+          const remKey = today + '_' + currentWindowPrayer.key;
+          const nowTs = Date.now();
+          const lastTs = state.sholat.lastRemindedAt[remKey] || 0;
+
+          if (nowTs - lastTs >= INTERVAL_MS) {
+            state.sholat.lastRemindedAt[remKey] = nowTs;
+            safeSave(state);
+            playAlarmChime();
+            triggerBrowserNotification(
+              'Waktunya Sholat ' + currentWindowPrayer.name + ' (' + currentWindowPrayer.time + ')',
+              'Jangan lupa sholat ya! Pengingat berulang tiap 30 menit sampai kamu pencet Sudah.'
+            );
+          }
+
+          const elapsed = nowTs - (state.sholat.lastRemindedAt[remKey] || nowTs);
+          repeatSecsLeft = Math.max(0, Math.ceil((INTERVAL_MS - elapsed) / 1000));
+        }
+
+        return {
+          label: sched.label,
+          list: sched.list,
+          nowMins: nowMins,
+          isHaid: isHaid,
+          confirmedToday: confirmedToday,
+          currentWindowPrayer: currentWindowPrayer,
+          nextPrayer: nextPrayer,
+          urgentPrayer: urgentPrayer,
+          repeatSecsLeft: repeatSecsLeft
+        };
+      }
+
+      // =====================================================================
+      // KALENDER PUASA & HIJRIAH DETAIL (SENIN-KAMIS, BIDH, RAMADHAN, HARAM)
+      // =====================================================================
+      function getHijriInfo(iso) {
+        const ramStart = state.puasa.ramadhan2027Start || '2027-02-08';
+        const ramDays = Number(state.puasa.ramadhanDays) || 30;
+        const diff = diffDays(ramStart, iso);
+
+        const lunarYear = 354.367;
+        const yOffset = Math.floor((diff + 236) / lunarYear);
+        const hYear = 1448 + yOffset;
+        const yearRamStart = addDays(ramStart, Math.round(yOffset * lunarYear));
+        const dayFromRam = diffDays(yearRamStart, iso);
+
+        const isRamadhan = dayFromRam >= 0 && dayFromRam < ramDays;
+        const isIdulFitri = dayFromRam === ramDays;
+        const afterSyawal = dayFromRam - ramDays;
+        const isIdulAdha = afterSyawal === 69;
+        const isTasyrik = afterSyawal >= 70 && afterSyawal <= 72;
+        const isHaram = isIdulFitri || isIdulAdha || isTasyrik;
+
+        const normDay = ((dayFromRam % 354) + 354) % 354;
+        const mIdx = Math.floor(normDay / 29.5);
+        const hDay = Math.floor(normDay - mIdx * 29.5) + 1;
+        const hMonths = [
+          'Ramadhan', 'Syawal', 'Dzulqa\'dah', 'Dzulhijjah',
+          'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir',
+          'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Sya\'ban'
+        ];
+        const hMonth = hMonths[mIdx % 12];
+        const dispYear = mIdx >= 4 ? hYear + 1 : hYear;
+
+        const dow = fromISO(iso).getDay();
+        const isSenin = dow === 1;
+        const isKamis = dow === 4;
+        const isBidh = hDay >= 13 && hDay <= 15;
+        const isSunnahDay = !isRamadhan && !isHaram && (isSenin || isKamis || isBidh);
+
+        let shortTag = '';
+        let detailLabel = 'Hari biasa (boleh dipakai buat ganti puasa Qadha).';
+
+        if (isIdulFitri) {
+          shortTag = 'Fitri';
+          detailLabel = 'Hari Raya Idul Fitri (1 Syawal) — Haram berpuasa.';
+        } else if (isIdulAdha) {
+          shortTag = 'Adha';
+          detailLabel = 'Hari Raya Idul Adha (10 Dzulhijjah) — Haram berpuasa.';
+        } else if (isTasyrik) {
+          shortTag = 'Tasyrik';
+          detailLabel = 'Hari Tasyrik (11-13 Dzulhijjah) — Haram berpuasa.';
+        } else if (isRamadhan) {
+          shortTag = 'Rmdn';
+          detailLabel = 'Puasa Wajib Ramadhan hari ke-' + (dayFromRam + 1) + '.';
+        } else {
+          const sunnahParts = [];
+          if (isSenin) sunnahParts.push('Puasa Sunnah Senin');
+          if (isKamis) sunnahParts.push('Puasa Sunnah Kamis');
+          if (isBidh) sunnahParts.push('Puasa Sunnah Ayyamul Bidh (' + hDay + ' ' + hMonth + ')');
+
+          if (sunnahParts.length > 0) {
+            shortTag = isBidh ? 'Bidh' : (isSenin ? 'Senin' : 'Kamis');
+            detailLabel = sunnahParts.join(' + ') + ' (Boleh juga diniatkan untuk puasa Qadha Ramadhan).';
+          }
+        }
+
+        return {
+          hYear: dispYear,
+          hMonth: hMonth,
+          hDay: hDay,
+          isRamadhan: isRamadhan,
+          isHaram: isHaram,
+          isSunnahDay: isSunnahDay,
+          shortTag: shortTag,
+          detailLabel: detailLabel
+        };
+      }
+
+      // =====================================================================
+      // RENDER UI
+      // =====================================================================
+      function renderAll() {
+        renderHeader();
+        renderKalenderTab();
+        renderSholatTab();
+        renderPuasaTab();
+        renderMandiTab();
+        renderProfilTab();
+      }
+
+      function renderHeader() {
+        const p = state.profile;
+        const today = todayISO();
+        const evalToday = evaluateCycleDate(today);
+        const isHaid = state.cycle.periodDates.indexOf(today) !== -1;
+
+        document.getElementById('headerAppTitle').textContent = p.webTitle || 'MyCycle & Sholat';
+        document.getElementById('headerSubtitle').textContent = p.name + ' (' + p.age + ' th) • ' + p.city;
+
+        const initials = (p.name || 'VC').trim().slice(0, 2).toUpperCase();
+        const imgEl = document.getElementById('headerAvatarImg');
+        const initEl = document.getElementById('headerInitials');
+        if (p.avatar) {
+          imgEl.src = p.avatar;
+          imgEl.classList.remove('hidden');
+          initEl.classList.add('hidden');
+        } else {
+          imgEl.classList.add('hidden');
+          initEl.classList.remove('hidden');
+          initEl.textContent = initials;
+        }
+
+        const badge = document.getElementById('headerStatusBadge');
+        if (isHaid) {
+          badge.innerHTML = '<span class="pulse-dot pulse-rose"></span><span>' + (evalToday.cycleDay ? 'Haid Hari ke-' + evalToday.cycleDay : 'Sedang Haid') + '</span>';
+          badge.className = 'badge badge-haid';
+        } else {
+          badge.innerHTML = '<span class="pulse-dot pulse-emerald"></span><span>Suci</span>';
+          badge.className = 'badge badge-suci';
+        }
+      }
+
+      function renderKalenderTab() {
+        const today = todayISO();
+        const todayEval = evaluateCycleDate(today);
+        const stats = getCycleStats();
+        const mandiCheck = checkMandiWajibStatus();
+
+        const mandiBanner = document.getElementById('mandiAlertBanner');
+        if (mandiCheck.showReminder) {
+          mandiBanner.classList.remove('hidden');
+          document.getElementById('mandiAlertText').textContent = mandiCheck.message;
+        } else {
+          mandiBanner.classList.add('hidden');
+        }
+
+        const headline = document.getElementById('cycleStatusHeadline');
+        const sub = document.getElementById('cycleStatusSub');
+        const pill = document.getElementById('cycleStatusPill');
+        const btnStart = document.getElementById('btnStartHaidToday');
+        const activeRow = document.getElementById('activeHaidActions');
+
+        if (mandiCheck.isTodayHaid) {
+          headline.textContent = 'Status Sekarang: Sedang Haid (Hari ke-' + (todayEval.cycleDay || 1) + ')';
+          sub.textContent = 'Sholat & puasa otomatis dijeda sampai kamu kembali suci.';
+          pill.innerHTML = '<span class="pulse-dot pulse-rose"></span><span>Haid Hari ke-' + (todayEval.cycleDay || 1) + '</span>';
+          pill.className = 'badge badge-haid';
+          btnStart.classList.add('hidden');
+          activeRow.classList.remove('hidden');
+        } else {
+          headline.textContent = 'Status Sekarang: Suci';
+          sub.textContent = 'Kamu lagi suci, jadi sholat dan puasa jalan seperti biasa ya.';
+          pill.innerHTML = '<span class="pulse-dot pulse-emerald"></span><span>Suci</span>';
+          pill.className = 'badge badge-suci';
+          btnStart.classList.remove('hidden');
+          activeRow.classList.add('hidden');
+        }
+
+        document.getElementById('metricNextHaid').textContent = todayEval.daysToNext !== null ? todayEval.daysToNext + ' Hari Lagi' : '-';
+        document.getElementById('metricCycleLen').textContent = stats.avgLen + ' Hari';
+        document.getElementById('metricPeriodDur').textContent = stats.avgDur + ' Hari';
+
+        // Info Fase Tubuh Saat Ini
+        document.getElementById('phasePulseDot').className = 'pulse-dot ' + todayEval.pulseClass;
+        document.getElementById('phaseCardTitle').textContent = todayEval.title;
+        document.getElementById('phaseCardBadge').textContent = todayEval.badge;
+        document.getElementById('phaseCardDesc').textContent = todayEval.desc;
+        document.getElementById('phaseCardTips').textContent = todayEval.tips;
+
+        // Grid Kalender Siklus
+        document.getElementById('cycleMonthYearLabel').textContent = MONTHS[cycleMonth] + ' ' + cycleYear;
+        const firstDow = new Date(cycleYear, cycleMonth, 1).getDay();
+        const totalDays = new Date(cycleYear, cycleMonth + 1, 0).getDate();
+        const grid = document.getElementById('cycleCalendarGrid');
+
+        let html = '';
+        for (let i = 0; i < firstDow; i++) {
+          html += '<div class="cal-cell empty"></div>';
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          const iso = cycleYear + '-' + pad2(cycleMonth + 1) + '-' + pad2(d);
+          const ev = evaluateCycleDate(iso);
+          const log = state.cycle.dayLogs[iso];
+          let cls = 'cal-cell';
+          let subTag = '';
+
+          if (ev.isLoggedHaid) {
+            cls += ' haid-logged';
+            subTag = 'Haid';
+          } else if (ev.isPredHaid) {
+            cls += ' haid-pred';
+            subTag = 'Pred';
+          } else if (ev.phase === 'ovulasi') {
+            cls += ' ovulasi';
+            subTag = 'Subur';
+          } else if (ev.phase === 'pms') {
+            cls += ' pms';
+            subTag = 'PMS';
+          } else if (ev.phase === 'folikuler') {
+            cls += ' folikuler';
+            subTag = 'Suci';
+          }
+
+          if (iso === today) cls += ' today';
+          const hasNote = log && (log.flow || (log.symptoms && log.symptoms.length > 0));
+          if (hasNote) subTag = '• ' + (subTag || 'Note');
+
+          const subHtml = subTag ? '<span class="cell-subtag">' + subTag + '</span>' : '';
+          html += '<button type="button" class="' + cls + '" data-cycle-iso="' + iso + '"><span>' + d + '</span>' + subHtml + '</button>';
+        }
+        grid.innerHTML = html;
+
+        // Daftar Riwayat Bulan Lalu
+        document.getElementById('inputUsualDur').value = state.cycle.usualDuration;
+        document.getElementById('inputUsualCycle').value = state.cycle.usualCycleLen;
+        document.getElementById('historyCountBadge').textContent = stats.episodes.length + ' Siklus';
+
+        const listEl = document.getElementById('pastHistoryList');
+        if (stats.episodes.length === 0) {
+          listEl.innerHTML = '<p class="card-subtitle" style="text-align:center;padding:4px 0">Belum ada riwayat haid yang dicatat.</p>';
+        } else {
+          listEl.innerHTML = stats.episodes.slice().reverse().map(function (ep) {
+            const dur = diffDays(ep.start, ep.end) + 1;
+            return (
+              '<div class="history-item">' +
+                '<div>' +
+                  '<div style="font-size:12px;font-weight:700">' + formatIndo(ep.start, false) + ' — ' + formatIndo(ep.end, false) + '</div>' +
+                  '<div style="font-size:11px;color:var(--text-sub)">Durasi ' + dur + ' hari</div>' +
+                '</div>' +
+                '<button type="button" class="btn btn-rose-soft btn-sm" data-del-ep="' + ep.start + '|' + ep.end + '">Hapus</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      function renderSholatTab() {
+        const ev = evaluatePrayerState();
+        document.getElementById('sholatCityTitle').textContent = 'Jadwal Sholat ' + ev.label;
+        document.getElementById('sholatDateSub').textContent = formatIndo(todayISO(), true);
+        document.getElementById('nextPrayerCountdownBadge').textContent = 'Next: ' + ev.nextPrayer.name + ' (' + ev.nextPrayer.time + ')';
+        document.getElementById('selectSholatCity').value = state.sholat.cityKey;
+        document.getElementById('inputTimeOffset').value = state.sholat.offsetMins;
+
+        const haidBox = document.getElementById('sholatHaidNotice');
+        if (ev.isHaid) haidBox.classList.remove('hidden');
+        else haidBox.classList.add('hidden');
+
+        const banner = document.getElementById('urgentPrayerBanner');
+        const navDot = document.getElementById('navDotSholat');
+        if (ev.urgentPrayer) {
+          banner.classList.remove('hidden');
+          navDot.classList.remove('hidden');
+          document.getElementById('bannerPrayerTitle').textContent =
+            'Waktunya Sholat ' + ev.urgentPrayer.name + ' (' + ev.urgentPrayer.time + ')';
+        } else {
+          banner.classList.add('hidden');
+          navDot.classList.add('hidden');
+        }
+
+        const container = document.getElementById('prayerChecklistContainer');
+        container.innerHTML = ev.list.map(function (p) {
+          const isDone = Boolean(ev.confirmedToday[p.key]);
+          const isUrgent = ev.urgentPrayer && ev.urgentPrayer.key === p.key;
+          const isActiveWindow = !ev.isHaid && ev.currentWindowPrayer && ev.currentWindowPrayer.key === p.key;
+
+          let rowCls = 'prayer-row';
+          if (isUrgent) rowCls += ' urgent';
+          else if (isDone) rowCls += ' done';
+
+          let statusHtml = 'Belum masuk waktu adzan';
+          let btnHtml = '';
+
+          if (ev.isHaid) {
+            statusHtml = 'Libur (Sedang Haid)';
+            btnHtml = '<span class="badge badge-haid prayer-action-btn" style="justify-content:center">Haid</span>';
+          } else if (isDone) {
+            statusHtml = '<span class="pulse-dot pulse-emerald"></span><span>Alhamdulillah sudah sholat</span>';
+            btnHtml = '<button type="button" class="btn btn-emerald prayer-action-btn" data-toggle-prayer="' + p.key + '">✓ Sudah</button>';
+          } else if (isUrgent) {
+            statusHtml = '<span class="pulse-dot pulse-amber"></span><span>Sudah masuk waktu!</span>';
+            btnHtml = '<button type="button" class="btn btn-rose prayer-action-btn" data-toggle-prayer="' + p.key + '">Sudah</button>';
+          } else if (isActiveWindow || ev.nowMins >= p.mins) {
+            statusHtml = 'Sudah masuk waktu sholat';
+            btnHtml = '<button type="button" class="btn btn-rose prayer-action-btn" data-toggle-prayer="' + p.key + '">Sudah</button>';
+          } else {
+            btnHtml = '<button type="button" class="btn btn-neutral prayer-action-btn" data-toggle-prayer="' + p.key + '">Sudah</button>';
+          }
+
+          return (
+            '<div class="' + rowCls + '">' +
+              '<div class="prayer-info">' +
+                '<div class="prayer-name-line">' +
+                  '<span class="prayer-name">' + p.name + '</span>' +
+                  '<span class="prayer-time">' + p.time + '</span>' +
+                '</div>' +
+                '<span class="prayer-status-txt">' + statusHtml + '</span>' +
+              '</div>' +
+              btnHtml +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderPuasaTab() {
+        const debt = Math.max(0, Number(state.puasa.qadhaDebt) || 0);
+        let doneCount = 0;
+        Object.keys(state.puasa.logs).forEach(function (k) {
+          if (state.puasa.logs[k] === 'done') doneCount++;
+        });
+
+        document.getElementById('qadhaTotalDisplay').textContent = debt;
+        document.getElementById('qadhaSummaryText').textContent = 'Sisa ' + debt + ' hari hutang puasa (Sudah diganti: ' + doneCount + ' hari)';
+
+        const totalTarget = debt + doneCount;
+        const pct = totalTarget === 0 ? 100 : Math.round((doneCount / totalTarget) * 100);
+        document.getElementById('qadhaProgressBar').style.width = pct + '%';
+
+        const lunasBanner = document.getElementById('qadhaLunasBanner');
+        const navDot = document.getElementById('navDotPuasa');
+        if (debt === 0) {
+          lunasBanner.classList.remove('hidden');
+          navDot.classList.add('hidden');
+        } else {
+          lunasBanner.classList.add('hidden');
+          navDot.classList.remove('hidden');
+        }
+
+        const tomorrow = addDays(todayISO(), 1);
+        const btnTom = document.getElementById('btnPlanTomorrowQadha');
+        if (state.puasa.logs[tomorrow] === 'planned') {
+          btnTom.textContent = 'Besok Dijadwalkan ✓';
+          btnTom.className = 'btn btn-amber-soft';
+        } else {
+          btnTom.textContent = 'Jadwalkan Puasa Besok';
+          btnTom.className = 'btn btn-amber';
+        }
+
+        const niatBtns = document.querySelectorAll('#niatTabButtons .chip-btn');
+        niatBtns.forEach(function (b) {
+          if (b.getAttribute('data-niat') === activeNiatKey) b.classList.add('selected');
+          else b.classList.remove('selected');
+        });
+        const nd = NIAT_DATA[activeNiatKey] || NIAT_DATA.qadha;
+        document.getElementById('niatTitleText').textContent = nd.title;
+        document.getElementById('niatArabicText').textContent = nd.arabic;
+        document.getElementById('niatLatinText').textContent = nd.latin;
+        document.getElementById('niatMeaningText').textContent = nd.meaning;
+
+        // Grid Kalender Puasa dengan Tag Jenis Puasa di Setiap Tanggal!
+        document.getElementById('fastMonthYearLabel').textContent = MONTHS[fastMonth] + ' ' + fastYear;
+        const midHijri = getHijriInfo(fastYear + '-' + pad2(fastMonth + 1) + '-15');
+        document.getElementById('fastHijriLabel').textContent = midHijri.hMonth + ' ' + midHijri.hYear + ' H';
+
+        document.getElementById('inputRamadhan2027').value = state.puasa.ramadhan2027Start;
+        document.getElementById('selectRamadhanLen').value = String(state.puasa.ramadhanDays);
+
+        const firstDow = new Date(fastYear, fastMonth, 1).getDay();
+        const totalDays = new Date(fastYear, fastMonth + 1, 0).getDate();
+        const today = todayISO();
+        const grid = document.getElementById('fastCalendarGrid');
+
+        let html = '';
+        for (let i = 0; i < firstDow; i++) {
+          html += '<div class="cal-cell empty"></div>';
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          const iso = fastYear + '-' + pad2(fastMonth + 1) + '-' + pad2(d);
+          const isHaid = state.cycle.periodDates.indexOf(iso) !== -1;
+          const hInfo = getHijriInfo(iso);
+          const fLog = state.puasa.logs[iso];
+
+          let cls = 'cal-cell';
+          let tag = hInfo.shortTag;
+
+          if (isHaid) {
+            cls += ' haid-logged';
+            tag = 'Haid';
+          } else if (fLog === 'done') {
+            cls += ' fast-done';
+            tag = 'Lunas';
+          } else if (fLog === 'planned') {
+            cls += ' fast-plan';
+            tag = 'Qadha';
+          } else if (hInfo.isHaram) {
+            cls += ' fast-haram';
+          } else if (hInfo.isRamadhan) {
+            cls += ' fast-ramadhan';
+          } else if (fLog === 'sunnah' || hInfo.isSunnahDay) {
+            cls += ' fast-sunnah';
+            if (!tag) tag = 'Sunnah';
+          }
+
+          if (iso === today) cls += ' today';
+          const tagHtml = tag ? '<span class="cell-subtag">' + tag + '</span>' : '';
+          html += '<button type="button" class="' + cls + '" data-fast-iso="' + iso + '"><span>' + d + '</span>' + tagHtml + '</button>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function renderMandiTab() {
+        const check = checkMandiWajibStatus();
+        const pill = document.getElementById('mandiStatusPill');
+        const desc = document.getElementById('mandiStatusDesc');
+
+        if (check.showReminder || check.isTodayHaid) {
+          pill.innerHTML = '<span class="pulse-dot pulse-amber"></span><span>Perlu Mandi Wajib</span>';
+          pill.className = 'badge badge-amber';
+          desc.textContent = check.message || 'Kalau haid sudah selesai, ikuti 7 langkah mandi wajib di bawah ini ya.';
+        } else {
+          pill.innerHTML = '<span class="pulse-dot pulse-emerald"></span><span>Suci</span>';
+          pill.className = 'badge badge-suci';
+          desc.textContent = 'Saat ini kamu dalam keadaan Suci.';
+        }
+
+        const checkedArr = state.cycle.mandiStepsChecked || [];
+        document.getElementById('mandiStepCounter').textContent = checkedArr.length + ' / 7';
+
+        const container = document.getElementById('mandiChecklistContainer');
+        container.innerHTML = MANDI_STEPS.map(function (st, idx) {
+          const isChecked = checkedArr.indexOf(idx) !== -1;
+          return (
+            '<div class="step-item ' + (isChecked ? 'checked' : '') + '" data-mandi-idx="' + idx + '">' +
+              '<div class="step-check">' + (isChecked ? '✓' : '') + '</div>' +
+              '<div>' +
+                '<div style="font-size:12px;font-weight:800">' + st.title + '</div>' +
+                '<div style="font-size:11px;color:var(--text-sub);margin-top:2px">' + st.desc + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderProfilTab() {
+        const p = state.profile;
+        document.getElementById('inputWebTitle').value = p.webTitle;
+        document.getElementById('inputProfName').value = p.name;
+        document.getElementById('inputProfAge').value = p.age;
+        document.getElementById('inputProfStatus').value = p.status || 'Pelajar • Islam';
+        document.getElementById('inputProfCity').value = p.city;
+        document.getElementById('inputProfMotto').value = p.motto;
+      }
+
+      // =====================================================================
+      // NAVIGASI & MODAL
+      // =====================================================================
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          if (panel.id === 'panel-' + tabName) panel.classList.add('active');
+          else panel.classList.remove('active');
+        });
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          if (btn.getAttribute('data-tab') === tabName) btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+      }
+
+      function openMonthYearModal(target) {
+        pickerTarget = target;
+        const yr = target === 'cycle' ? cycleYear : fastYear;
+        const mo = target === 'cycle' ? cycleMonth : fastMonth;
+        document.getElementById('inputPickerYear').value = yr;
+
+        const grid = document.getElementById('pickerMonthGrid');
+        grid.innerHTML = MONTHS.map(function (m, idx) {
+          const sel = idx === mo ? 'selected' : '';
+          return '<button type="button" class="chip-btn ' + sel + '" data-pick-m="' + idx + '">' + m.slice(0, 3) + '</button>';
+        }).join('');
+
+        document.getElementById('modalMonthYear').classList.add('open');
+      }
+
+      function openCycleDayModal(iso) {
+        modalCycleISO = iso;
+        const ev = evaluateCycleDate(iso);
+        const existingLog = state.cycle.dayLogs[iso] || { flow: '', symptoms: [] };
+        modalDraftFlow = existingLog.flow || '';
+        modalDraftSymptoms = Array.isArray(existingLog.symptoms) ? existingLog.symptoms.slice() : [];
+
+        document.getElementById('dayModalTitle').textContent = formatIndo(iso, true);
+        document.getElementById('dayModalPhaseSub').textContent = ev.title;
+        document.getElementById('dayModalPhaseDetail').textContent = ev.desc;
+
+        const btnToggle = document.getElementById('btnModalToggleHaid');
+        if (ev.isLoggedHaid) {
+          btnToggle.textContent = 'Hapus Tanda Haid di Tanggal Ini';
+          btnToggle.className = 'btn btn-neutral btn-full';
+        } else {
+          btnToggle.textContent = 'Tandai Haid di Tanggal Ini';
+          btnToggle.className = 'btn btn-rose btn-full';
+        }
+
+        syncCycleModalChips();
+        document.getElementById('modalCycleDay').classList.add('open');
+      }
+
+      function syncCycleModalChips() {
+        document.querySelectorAll('#modalFlowGroup .chip-btn').forEach(function (b) {
+          if (b.getAttribute('data-flow') === modalDraftFlow) b.classList.add('selected');
+          else b.classList.remove('selected');
+        });
+        document.querySelectorAll('#modalSymptomGroup .chip-btn').forEach(function (b) {
+          if (modalDraftSymptoms.indexOf(b.getAttribute('data-sym')) !== -1) b.classList.add('selected-violet');
+          else b.classList.remove('selected-violet');
+        });
+      }
+
+      function openFastDayModal(iso) {
+        modalFastISO = iso;
+        const hInfo = getHijriInfo(iso);
+        const isHaid = state.cycle.periodDates.indexOf(iso) !== -1;
+
+        document.getElementById('fastModalTitle').textContent = formatIndo(iso, true);
+        document.getElementById('fastModalHijriSub').textContent = hInfo.hDay + ' ' + hInfo.hMonth + ' ' + hInfo.hYear + ' H';
+        document.getElementById('fastModalInfoBox').textContent = hInfo.detailLabel;
+
+        // Update preview box di tab puasa juga
+        const previewEl = document.getElementById('fastSelectedDayPreview');
+        if (previewEl) {
+          previewEl.textContent = formatIndo(iso, true) + ' (' + hInfo.hDay + ' ' + hInfo.hMonth + '): ' + (isHaid ? 'Lagi haid (tidak boleh puasa).' : hInfo.detailLabel);
+        }
+
+        const warn = document.getElementById('fastModalHaidWarn');
+        const actions = document.getElementById('fastModalActions');
+        if (isHaid || hInfo.isHaram) {
+          warn.classList.remove('hidden');
+          warn.innerHTML = isHaid
+            ? '<strong>Lagi Haid — Tidak boleh puasa pada tanggal ini.</strong>'
+            : '<strong>' + hInfo.detailLabel + '</strong>';
+          actions.classList.add('hidden');
+        } else {
+          warn.classList.add('hidden');
+          actions.classList.remove('hidden');
+        }
+
+        document.getElementById('modalFastDay').classList.add('open');
+      }
+
+      function toggleHaidForDate(iso) {
+        const idx = state.cycle.periodDates.indexOf(iso);
+        if (idx === -1) {
+          state.cycle.periodDates.push(iso);
+          state.cycle.periodDates.sort();
+          state.cycle.mandiNeeded = true;
+          if (getHijriInfo(iso).isRamadhan) {
+            state.puasa.qadhaDebt = (Number(state.puasa.qadhaDebt) || 0) + 1;
+            showToast('Haid dicatat di bulan Ramadhan (+1 Hutang Qadha otomatis).');
+          } else {
+            showToast('Haid dicatat pada ' + formatIndo(iso, false));
+          }
+        } else {
+          state.cycle.periodDates.splice(idx, 1);
+          showToast('Catatan haid dihapus untuk ' + formatIndo(iso, false));
+        }
+        safeSave(state);
+        renderAll();
+      }
+
+      // =====================================================================
+      // JAM REALTIME
+      // =====================================================================
+      let lastPrayerCheckMinute = -1;
+      function updateRealtimeClock() {
+        const now = new Date();
+        const clockStr = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds()) + ' WIB';
+        const clockEl = document.getElementById('headerClock');
+        if (clockEl) clockEl.textContent = clockStr;
+
+        const ev = evaluatePrayerState();
+        if (ev.urgentPrayer) {
+          const m = Math.floor(ev.repeatSecsLeft / 60);
+          const s = ev.repeatSecsLeft % 60;
+          const timerEl = document.getElementById('bannerRepeatTimer');
+          if (timerEl) timerEl.textContent = 'Ulang dalam ' + pad2(m) + ':' + pad2(s);
+        }
+
+        const curMin = now.getHours() * 60 + now.getMinutes();
+        if (curMin !== lastPrayerCheckMinute) {
+          lastPrayerCheckMinute = curMin;
+          renderSholatTab();
+        }
+      }
+
+      // =====================================================================
+      // EVENT LISTENERS
+      // =====================================================================
+      function initApp() {
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        document.getElementById('btnHeaderAvatar').addEventListener('click', function () {
+          switchTab('profil');
+        });
+
+        // Banner Sholat
+        document.getElementById('btnBannerConfirm').addEventListener('click', function () {
+          const ev = evaluatePrayerState();
+          if (ev.urgentPrayer) {
+            const today = todayISO();
+            if (!state.sholat.confirmed[today]) state.sholat.confirmed[today] = {};
+            state.sholat.confirmed[today][ev.urgentPrayer.key] = true;
+            state.sholat.testPrayerKey = null;
+            safeSave(state);
+            renderSholatTab();
+            showToast('Alhamdulillah, Sholat ' + ev.urgentPrayer.name + ' sudah!');
+          }
+        });
+
+        document.getElementById('btnBannerToSholat').addEventListener('click', function () {
+          switchTab('sholat');
+        });
+
+        // Tab 1: Kalender Haid
+        document.getElementById('btnStartHaidToday').addEventListener('click', function () {
+          toggleHaidForDate(todayISO());
+        });
+
+        document.getElementById('btnFinishHaidToday').addEventListener('click', function () {
+          const today = todayISO();
+          state.cycle.periodDates = state.cycle.periodDates.filter(function (d) { return d !== today; });
+          state.cycle.mandiNeeded = true;
+          safeSave(state);
+          renderAll();
+          showToast('Haid ditandai selesai. Jangan lupa mandi wajib ya!');
+        });
+
+        document.getElementById('btnQuickMandiTab').addEventListener('click', function () {
+          switchTab('mandi');
+        });
+
+        document.getElementById('btnAlertToMandi').addEventListener('click', function () {
+          switchTab('mandi');
+        });
+
+        document.getElementById('btnAlertDoneMandi').addEventListener('click', function () {
+          state.cycle.mandiNeeded = false;
+          safeSave(state);
+          renderAll();
+          showToast('Alhamdulillah, mandi wajib selesai!');
+        });
+
+        document.getElementById('btnCyclePrevMonth').addEventListener('click', function () {
+          cycleMonth--;
+          if (cycleMonth < 0) { cycleMonth = 11; cycleYear--; }
+          renderKalenderTab();
+        });
+
+        document.getElementById('btnCycleNextMonth').addEventListener('click', function () {
+          cycleMonth++;
+          if (cycleMonth > 11) { cycleMonth = 0; cycleYear++; }
+          renderKalenderTab();
+        });
+
+        document.getElementById('btnCycleJumpToday').addEventListener('click', function () {
+          const now = new Date();
+          cycleYear = now.getFullYear();
+          cycleMonth = now.getMonth();
+          renderKalenderTab();
+        });
+
+        document.getElementById('btnOpenCyclePicker').addEventListener('click', function () {
+          openMonthYearModal('cycle');
+        });
+
+        document.getElementById('cycleCalendarGrid').addEventListener('click', function (e) {
+          const cell = e.target.closest('[data-cycle-iso]');
+          if (cell) {
+            openCycleDayModal(cell.getAttribute('data-cycle-iso'));
+          }
+        });
+
+        document.getElementById('btnSavePastRange').addEventListener('click', function () {
+          const s = document.getElementById('inputPastStart').value;
+          const end = document.getElementById('inputPastEnd').value;
+          if (!s || !end) {
+            showToast('Pilih tanggal mulai dan selesai dulu ya.');
+            return;
+          }
+          if (end < s) {
+            showToast('Tanggal selesai nggak boleh lebih awal dari tanggal mulai.');
+            return;
+          }
+          const span = diffDays(s, end) + 1;
+          if (span > 15) {
+            showToast('Maksimal durasi satu siklus adalah 15 hari.');
+            return;
+          }
+          let cur = s;
+          while (cur <= end) {
+            if (state.cycle.periodDates.indexOf(cur) === -1) {
+              state.cycle.periodDates.push(cur);
+            }
+            cur = addDays(cur, 1);
+          }
+          state.cycle.periodDates.sort();
+          const dObj = fromISO(s);
+          cycleYear = dObj.getFullYear();
+          cycleMonth = dObj.getMonth();
+          safeSave(state);
+          renderAll();
+          showToast('Riwayat siklus (' + span + ' hari) tersimpan!');
+        });
+
+        document.getElementById('pastHistoryList').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-del-ep]');
+          if (!delBtn) return;
+          const parts = delBtn.getAttribute('data-del-ep').split('|');
+          state.cycle.periodDates = state.cycle.periodDates.filter(function (d) {
+            return d < parts[0] || d > parts[1];
+          });
+          safeSave(state);
+          renderAll();
+          showToast('Riwayat siklus dihapus.');
+        });
+
+        document.getElementById('inputUsualDur').addEventListener('change', function (e) {
+          state.cycle.usualDuration = Math.max(2, Math.min(15, Number(e.target.value) || 7));
+          safeSave(state);
+          renderKalenderTab();
+        });
+
+        document.getElementById('inputUsualCycle').addEventListener('change', function (e) {
+          state.cycle.usualCycleLen = Math.max(20, Math.min(45, Number(e.target.value) || 28));
+          safeSave(state);
+          renderKalenderTab();
+        });
+
+        // Modal Detail Tanggal Siklus
+        document.getElementById('btnCloseDayModal').addEventListener('click', function () {
+          document.getElementById('modalCycleDay').classList.remove('open');
+        });
+
+        document.getElementById('btnModalToggleHaid').addEventListener('click', function () {
+          toggleHaidForDate(modalCycleISO);
+          openCycleDayModal(modalCycleISO);
+        });
+
+        document.getElementById('modalFlowGroup').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-flow]');
+          if (!btn) return;
+          const val = btn.getAttribute('data-flow');
+          modalDraftFlow = modalDraftFlow === val ? '' : val;
+          syncCycleModalChips();
+        });
+
+        document.getElementById('modalSymptomGroup').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-sym]');
+          if (!btn) return;
+          const val = btn.getAttribute('data-sym');
+          const idx = modalDraftSymptoms.indexOf(val);
+          if (idx === -1) modalDraftSymptoms.push(val);
+          else modalDraftSymptoms.splice(idx, 1);
+          syncCycleModalChips();
+        });
+
+        document.getElementById('btnSaveDayDetails').addEventListener('click', function () {
+          state.cycle.dayLogs[modalCycleISO] = {
+            flow: modalDraftFlow,
+            symptoms: modalDraftSymptoms.slice()
+          };
+          safeSave(state);
+          renderKalenderTab();
+          document.getElementById('modalCycleDay').classList.remove('open');
+          showToast('Catatan tanggal disimpan.');
+        });
+
+        // Tab 2: Sholat
+        document.getElementById('prayerChecklistContainer').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-toggle-prayer]');
+          if (!btn) return;
+          const key = btn.getAttribute('data-toggle-prayer');
+          const today = todayISO();
+          if (!state.sholat.confirmed[today]) state.sholat.confirmed[today] = {};
+          state.sholat.confirmed[today][key] = !state.sholat.confirmed[today][key];
+          if (state.sholat.testPrayerKey === key) state.sholat.testPrayerKey = null;
+          safeSave(state);
+          renderSholatTab();
+        });
+
+        document.getElementById('btnTestPrayerAlarm').addEventListener('click', function () {
+          if (state.cycle.periodDates.indexOf(todayISO()) !== -1) {
+            showToast('Statusmu lagi Haid jadi alarm sholat wajib dijeda.');
+            return;
+          }
+          if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+          }
+          const today = todayISO();
+          if (!state.sholat.confirmed[today]) state.sholat.confirmed[today] = {};
+          delete state.sholat.confirmed[today].dzuhur;
+          delete state.sholat.lastRemindedAt[today + '_dzuhur'];
+          state.sholat.testPrayerKey = 'dzuhur';
+          safeSave(state);
+          renderSholatTab();
+          showToast('Tes pengingat Dzuhur (11:45) aktif! Coba pencet tombol Sudah.');
+        });
+
+        document.getElementById('btnUseGpsLocation').addEventListener('click', function () {
+          if (!('geolocation' in navigator)) {
+            showToast('Perangkat tidak mendukung GPS.');
+            return;
+          }
+          showToast('Mendeteksi lokasi GPS...');
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              state.sholat.cityKey = 'gps';
+              state.sholat.gpsCoords = {
+                label: 'Lokasi GPS Sekarang (WIB)',
+                city: state.profile.city || 'GPS',
+                lat: pos.coords.latitude,
+                lng: pos.coords.longitude,
+                tz: Math.round(-new Date().getTimezoneOffset() / 60)
+              };
+              safeSave(state);
+              renderSholatTab();
+              showToast('Jadwal sholat disesuaikan dengan lokasi GPS.');
+            },
+            function () {
+              showToast('Izin lokasi ditolak, tetap pakai jadwal Semarang.');
+            }
+          );
+        });
+
+        document.getElementById('selectSholatCity').addEventListener('change', function (e) {
+          state.sholat.cityKey = e.target.value;
+          if (CITY_PRESETS[e.target.value]) {
+            state.profile.city = CITY_PRESETS[e.target.value].city;
+          }
+          safeSave(state);
+          renderAll();
+        });
+
+        document.getElementById('inputTimeOffset').addEventListener('change', function (e) {
+          state.sholat.offsetMins = Number(e.target.value) || 0;
+          safeSave(state);
+          renderSholatTab();
+        });
+
+        document.getElementById('btnResetPrayerTimes').addEventListener('click', function () {
+          state.sholat.cityKey = 'semarang';
+          state.sholat.offsetMins = 0;
+          state.sholat.testPrayerKey = null;
+          safeSave(state);
+          renderSholatTab();
+          showToast('Jadwal sholat dikembalikan ke Semarang.');
+        });
+
+        // Tab 3: Puasa
+        document.getElementById('btnQadhaMinus').addEventListener('click', function () {
+          state.puasa.qadhaDebt = Math.max(0, (Number(state.puasa.qadhaDebt) || 0) - 1);
+          safeSave(state);
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnQadhaPlus').addEventListener('click', function () {
+          state.puasa.qadhaDebt = (Number(state.puasa.qadhaDebt) || 0) + 1;
+          safeSave(state);
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnPlanTomorrowQadha').addEventListener('click', function () {
+          const tom = addDays(todayISO(), 1);
+          if (state.cycle.periodDates.indexOf(tom) !== -1) {
+            showToast('Besok tercatat lagi haid.');
+            return;
+          }
+          if (state.puasa.logs[tom] === 'planned') {
+            delete state.puasa.logs[tom];
+            showToast('Jadwal puasa besok dibatalkan.');
+          } else {
+            state.puasa.logs[tom] = 'planned';
+            activeNiatKey = 'qadha';
+            showToast('Puasa Qadha dijadwalkan untuk besok! Jangan lupa baca niat.');
+          }
+          safeSave(state);
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnCompleteTodayQadha').addEventListener('click', function () {
+          const today = todayISO();
+          if (state.cycle.periodDates.indexOf(today) !== -1) {
+            showToast('Hari ini tercatat lagi haid.');
+            return;
+          }
+          if (state.puasa.logs[today] !== 'done') {
+            state.puasa.logs[today] = 'done';
+            state.puasa.qadhaDebt = Math.max(0, (Number(state.puasa.qadhaDebt) || 0) - 1);
+          }
+          safeSave(state);
+          renderPuasaTab();
+          showToast('Alhamdulillah, puasa hari ini selesai (-1 hutang qadha)!');
+        });
+
+        document.getElementById('niatTabButtons').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-niat]');
+          if (!btn) return;
+          activeNiatKey = btn.getAttribute('data-niat');
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnCopyNiat').addEventListener('click', function () {
+          const nd = NIAT_DATA[activeNiatKey] || NIAT_DATA.qadha;
+          const text = nd.title + '\n' + nd.arabic + '\n' + nd.latin + '\n' + nd.meaning;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Teks niat berhasil disalin.');
+        });
+
+        document.getElementById('btnFastPrevMonth').addEventListener('click', function () {
+          fastMonth--;
+          if (fastMonth < 0) { fastMonth = 11; fastYear--; }
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnFastNextMonth').addEventListener('click', function () {
+          fastMonth++;
+          if (fastMonth > 11) { fastMonth = 0; fastYear++; }
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnFastJumpToday').addEventListener('click', function () {
+          const now = new Date();
+          fastYear = now.getFullYear();
+          fastMonth = now.getMonth();
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnJumpRamadhan2027').addEventListener('click', function () {
+          const d = fromISO(state.puasa.ramadhan2027Start || '2027-02-08');
+          fastYear = d.getFullYear();
+          fastMonth = d.getMonth();
+          renderPuasaTab();
+        });
+
+        document.getElementById('btnOpenFastPicker').addEventListener('click', function () {
+          openMonthYearModal('fast');
+        });
+
+        document.getElementById('fastCalendarGrid').addEventListener('click', function (e) {
+          const cell = e.target.closest('[data-fast-iso]');
+          if (cell) {
+            openFastDayModal(cell.getAttribute('data-fast-iso'));
+          }
+        });
+
+        document.getElementById('btnCloseFastModal').addEventListener('click', function () {
+          document.getElementById('modalFastDay').classList.remove('open');
+        });
+
+        document.getElementById('fastModalActions').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-fset]');
+          if (!btn) return;
+          const mode = btn.getAttribute('data-fset');
+          const prev = state.puasa.logs[modalFastISO];
+
+          if (mode === 'clear') {
+            if (prev === 'done') {
+              state.puasa.qadhaDebt = (Number(state.puasa.qadhaDebt) || 0) + 1;
+            }
+            delete state.puasa.logs[modalFastISO];
+          } else {
+            if (mode === 'done' && prev !== 'done') {
+              state.puasa.qadhaDebt = Math.max(0, (Number(state.puasa.qadhaDebt) || 0) - 1);
+            } else if (mode !== 'done' && prev === 'done') {
+              state.puasa.qadhaDebt = (Number(state.puasa.qadhaDebt) || 0) + 1;
+            }
+            state.puasa.logs[modalFastISO] = mode;
+          }
+
+          safeSave(state);
+          renderPuasaTab();
+          document.getElementById('modalFastDay').classList.remove('open');
+          showToast('Status puasa diperbarui.');
+        });
+
+        document.getElementById('inputRamadhan2027').addEventListener('change', function (e) {
+          if (e.target.value) state.puasa.ramadhan2027Start = e.target.value;
+          safeSave(state);
+          renderPuasaTab();
+        });
+
+        document.getElementById('selectRamadhanLen').addEventListener('change', function (e) {
+          state.puasa.ramadhanDays = Number(e.target.value) || 30;
+          safeSave(state);
+          renderPuasaTab();
+        });
+
+        // Tab 4: Mandi Wajib
+        document.getElementById('mandiChecklistContainer').addEventListener('click', function (e) {
+          const item = e.target.closest('[data-mandi-idx]');
+          if (!item) return;
+          const idx = Number(item.getAttribute('data-mandi-idx'));
+          const arr = state.cycle.mandiStepsChecked || [];
+          const pos = arr.indexOf(idx);
+          if (pos === -1) arr.push(idx);
+          else arr.splice(pos, 1);
+          state.cycle.mandiStepsChecked = arr;
+          safeSave(state);
+          renderMandiTab();
+        });
+
+        document.getElementById('btnResetMandiDone').addEventListener('click', function () {
+          state.cycle.mandiNeeded = false;
+          state.cycle.mandiStepsChecked = [];
+          safeSave(state);
+          renderAll();
+          showToast('Alhamdulillah, mandi wajib sudah selesai (Suci).');
+        });
+
+        document.getElementById('btnCopyMandiNiat').addEventListener('click', function () {
+          const txt = 'Nawaitul ghusla liraf\'i hadatsil haidhi lillaahi ta\'aalaa. (Aku niat mandi wajib untuk menghilangkan hadas besar haid karena Allah Ta\'ala.)';
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Niat mandi wajib disalin.');
+        });
+
+        // Tab 5: Profil
+        document.getElementById('btnSaveProfile').addEventListener('click', function () {
+          state.profile.webTitle = document.getElementById('inputWebTitle').value.trim() || 'MyCycle & Sholat';
+          state.profile.name = document.getElementById('inputProfName').value.trim() || 'Vica';
+          state.profile.age = Number(document.getElementById('inputProfAge').value) || 17;
+          state.profile.status = document.getElementById('inputProfStatus').value.trim() || 'Pelajar • Islam';
+          state.profile.city = document.getElementById('inputProfCity').value.trim() || 'Semarang';
+          state.profile.motto = document.getElementById('inputProfMotto').value.trim() || 'Istiqomah jaga ibadah & kesehatan';
+          safeSave(state);
+          renderAll();
+          showToast('Profil berhasil disimpan!');
+        });
+
+        document.getElementById('inputAvatarUpload').addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const canvas = document.createElement('canvas');
+              canvas.width = 128;
+              canvas.height = 128;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, 128, 128);
+              state.profile.avatar = canvas.toDataURL('image/jpeg', 0.8);
+              safeSave(state);
+              renderHeader();
+              showToast('Foto profil diperbarui.');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('btnExportData').addEventListener('click', function () {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'mycycle-sholat-backup-' + todayISO() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('File backup JSON berhasil diunduh.');
+        });
+
+        document.getElementById('inputImportData').addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && parsed.profile && parsed.cycle) {
+                state = Object.assign(getDefaultState(), parsed);
+                safeSave(state);
+                renderAll();
+                showToast('Data berhasil dipulihkan dari JSON.');
+              } else {
+                showToast('Format file JSON tidak sesuai.');
+              }
+            } catch (err) {
+              showToast('Gagal membaca file JSON.');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btnResetAll').addEventListener('click', function () {
+          state = getDefaultState();
+          safeSave(state);
+          renderAll();
+          showToast('Data dikembalikan ke awal (Status: Suci).');
+        });
+
+        // Modal Picker Bulan & Tahun Tak Terbatas
+        document.getElementById('btnClosePickerModal').addEventListener('click', function () {
+          document.getElementById('modalMonthYear').classList.remove('open');
+        });
+
+        document.getElementById('btnPickerYearDec').addEventListener('click', function () {
+          const inp = document.getElementById('inputPickerYear');
+          inp.value = Math.max(1, (Number(inp.value) || 2026) - 1);
+        });
+
+        document.getElementById('btnPickerYearInc').addEventListener('click', function () {
+          const inp = document.getElementById('inputPickerYear');
+          inp.value = Math.min(9999, (Number(inp.value) || 2026) + 1);
+        });
+
+        document.getElementById('pickerMonthGrid').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-pick-m]');
+          if (!btn) return;
+          const m = Number(btn.getAttribute('data-pick-m'));
+          const y = Math.max(1, Math.min(9999, Number(document.getElementById('inputPickerYear').value) || new Date().getFullYear()));
+          if (pickerTarget === 'cycle') {
+            cycleYear = y;
+            cycleMonth = m;
+            renderKalenderTab();
+          } else {
+            fastYear = y;
+            fastMonth = m;
+            renderPuasaTab();
+          }
+          document.getElementById('modalMonthYear').classList.remove('open');
+        });
+
+        document.getElementById('btnPickerThisMonth').addEventListener('click', function () {
+          const now = new Date();
+          if (pickerTarget === 'cycle') {
+            cycleYear = now.getFullYear();
+            cycleMonth = now.getMonth();
+            renderKalenderTab();
+          } else {
+            fastYear = now.getFullYear();
+            fastMonth = now.getMonth();
+            renderPuasaTab();
+          }
+          document.getElementById('modalMonthYear').classList.remove('open');
+        });
+
+        renderAll();
+        updateRealtimeClock();
+        setInterval(updateRealtimeClock, 1000);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
